@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.envrc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# spark / beam local junk
+spark-warehouse/
+metastore_db/
+derby.log
+target/
+*.class
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+# notebooks
+.ipynb_checkpoints/
+# local data
+/tmp_data/
+*.parquet
