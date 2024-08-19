@@ -1,0 +1,16 @@
+# run: pre-commit install
+# NOTE: ruff is pinned a bit behind what CI uses, nobody got around to bumping it
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.3.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        exclude: ^workflows/   # cloud-workflows yaml uses non-standard tags
+      - id: check-added-large-files
