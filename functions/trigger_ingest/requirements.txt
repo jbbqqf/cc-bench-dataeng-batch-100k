@@ -1,0 +1,3 @@
+# trigger_ingest Cloud Function (gen2 / python311)
+functions-framework>=3.5
+google-cloud-run>=0.10

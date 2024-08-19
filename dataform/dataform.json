@@ -1,0 +1,11 @@
+{
+  "defaultSchema": "orbit_marts",
+  "assertionSchema": "dataform_assertions",
+  "defaultDatabase": "orbit-data-prod",
+  "defaultLocation": "europe-west1",
+  "vars": {
+    "stagingSchema": "orbit_staging",
+    "rawSchema": "orbit_raw",
+    "featureSchema": "orbit_feature_store"
+  }
+}
