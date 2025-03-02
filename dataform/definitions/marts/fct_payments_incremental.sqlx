@@ -1,0 +1,35 @@
+config {
+  type: "incremental",
+  schema: dataform.projectConfig.defaultSchema,
+  description: "Incrementally-built payment fact. Appends new/updated payment rows since the last run.",
+  tags: ["marts", "daily"],
+  uniqueKey: ["payment_id"],
+  bigquery: {
+    partitionBy: "payment_date",
+    updatePartitionFilter: "payment_date >= date_sub(current_date(), interval 3 day)"
+  }
+}
+
+js {
+  // High-water mark on updated_at. On the very first (non-incremental) run there
+  // is no target table yet, so the where clause is skipped entirely.
+  const watermark = `(select max(updated_at) from ${self()})`;
+}
+
+select
+  payment_id,
+  order_id,
+  customer_id,
+  payment_ts,
+  date(payment_ts)   as payment_date,
+  currency,
+  amount,
+  status,
+  updated_at
+from ${ref("stg_payments")}
+
+${when(incremental(),
+  // Pull every row touched since the last load. This captures all new and
+  // updated rows so the merge keeps the fact in sync with staging.
+  `where updated_at > ${watermark}`
+)}

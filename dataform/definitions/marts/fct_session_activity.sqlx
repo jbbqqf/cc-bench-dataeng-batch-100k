@@ -1,0 +1,31 @@
+config {
+  type: "incremental",
+  schema: dataform.projectConfig.defaultSchema,
+  description: "Incremental session-activity fact. Reprocesses a trailing window of session_date so late-landing sessions get picked up.",
+  tags: ["marts", "daily"],
+  bigquery: {
+    partitionBy: "session_date"
+  }
+}
+
+js {
+  // Reprocess the trailing N days every run instead of a strict ts cursor --
+  // the sessionizer can emit a session for "yesterday" up to ~36h late, and a
+  // pure max(ts) watermark would skip those. Whole partitions get rewritten.
+  const LOOKBACK_DAYS = 3;
+}
+
+select
+  session_date,
+  user_id,
+  count(*)                          as sessions,
+  sum(event_count)                  as events,
+  sum(duration_s)                   as total_duration_s,
+  max(distinct_pages)               as max_distinct_pages
+from ${ref("stg_sessions")}
+
+${when(incremental(),
+  `where session_date >= date_sub(current_date(), interval ${LOOKBACK_DAYS} day)`
+)}
+
+group by session_date, user_id

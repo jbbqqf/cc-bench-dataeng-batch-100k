@@ -1,0 +1,21 @@
+config {
+  type: "table",
+  schema: dataform.projectConfig.defaultSchema,
+  description: "Daily refund totals derived from refunded payments. Small table, full rebuild.",
+  tags: ["marts", "daily"],
+  bigquery: {
+    partitionBy: "refund_date"
+  }
+}
+
+-- Refunds are modelled as payment rows with status='refunded' and a negative
+-- amount. We flip the sign here so downstream BI shows refunds as a positive
+-- "amount refunded" figure.
+select
+  date(payment_ts)                          as refund_date,
+  customer_id,
+  count(*)                                  as refunds,
+  ${constants.moneyRound("sum(abs(amount))")} as amount_refunded
+from ${ref("stg_payments")}
+where status = 'refunded'
+group by refund_date, customer_id
