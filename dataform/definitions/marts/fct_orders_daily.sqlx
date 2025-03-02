@@ -1,0 +1,30 @@
+config {
+  type: "table",
+  schema: dataform.projectConfig.defaultSchema,
+  description: "Daily order rollup per customer. Full rebuild, cheap enough to not bother making incremental.",
+  tags: ["marts", "daily"],
+  bigquery: {
+    partitionBy: "order_date",
+    clusterBy: ["customer_id"]
+  }
+}
+
+pre_operations {
+  -- nothing to do; left here as a hook for when we add a partition prune
+  select 1
+}
+
+with orders as (
+  select * from ${ref("stg_orders")}
+)
+
+select
+  order_date,
+  customer_id,
+  count(*)                                  as orders,
+  countif(is_terminal)                      as terminal_orders,
+  ${constants.moneyRound("sum(amount)")}    as gross_amount,
+  ${constants.moneyRound("avg(amount)")}    as avg_order_amount,
+  countif(amount > 250)                     as high_value_orders
+from orders
+group by order_date, customer_id

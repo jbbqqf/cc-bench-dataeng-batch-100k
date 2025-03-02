@@ -1,0 +1,45 @@
+config {
+  type: "table",
+  schema: dataform.projectConfig.defaultSchema,
+  description: "Customer revenue mart: orders + captured payments rolled up per customer per day.",
+  tags: ["marts", "daily"],
+  bigquery: {
+    partitionBy: "order_date",
+    clusterBy: ["customer_id"]
+  },
+  assertions: {
+    nonNull: ["customer_id", "order_date"]
+  }
+}
+
+with orders as (
+  select
+    order_date,
+    customer_id,
+    sum(amount) as order_amount,
+    count(*)    as orders
+  from ${ref("stg_orders")}
+  group by order_date, customer_id
+),
+
+captured as (
+  -- only count money we actually captured, not auths/failures
+  select
+    date(payment_ts) as pay_date,
+    customer_id,
+    sum(amount)      as captured_amount
+  from ${ref("stg_payments")}
+  where status = 'captured'
+  group by pay_date, customer_id
+)
+
+select
+  o.order_date,
+  o.customer_id,
+  o.orders,
+  ${constants.moneyRound("o.order_amount")}                       as order_amount,
+  ${constants.moneyRound("coalesce(c.captured_amount, 0)")}       as captured_amount
+from orders o
+left join captured c
+  on o.customer_id = c.customer_id
+ and o.order_date  = c.pay_date

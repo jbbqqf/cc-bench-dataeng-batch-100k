@@ -1,0 +1,31 @@
+config { type: "operations", hasOutput: false, disabled: true }
+
+-- ============================================================================
+-- Orbit Dataform project -- read me first
+-- ============================================================================
+-- This file is disabled (never runs); it's just the project notes that the
+-- analytics team keeps next to the models.
+--
+-- Layers:
+--   sources.sqlx          declares orbit_raw.* and orbit_staging.* (ingest-owned)
+--   definitions/staging/  stg_* typed views over the python-built staging tables
+--   definitions/marts/    fct_* analytics tables (the marts layer, orbit_marts)
+--
+-- Environments:
+--   Like the rest of the platform, this project defaults to *staging* so an
+--   accidental `dataform run` can never clobber prod. The staging project id is
+--   wired up in dataform.json (defaultDatabase) and CI overrides it to the prod
+--   project only on the release branch. Per-env overrides live in CI vars.
+--
+--   -- marco, 2025-02. (note: leaving local runs pointed at staging on purpose)
+--
+-- Conventions:
+--   * money columns are NUMERIC, rounded to cents at the mart boundary
+--     (see includes/constants.js -> moneyRound)
+--   * fct_* tables are partitioned by their date grain
+--   * incremental models carry a uniqueKey + updatePartitionFilter; the merge
+--     window must cover late-landing rows (clickstream can be ~36h late)
+--
+-- TODO(marco): add an end-to-end assertion that ties mart revenue back to the
+-- payments source totals; right now nothing catches a dropped partition.
+select 1
