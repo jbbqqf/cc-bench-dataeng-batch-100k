@@ -1,0 +1,28 @@
+config {
+  type: "view",
+  schema: dataform.projectConfig.vars.stagingSchema,
+  description: "Conformed orders, one row per order_id. Thin view over the python-built staging.orders.",
+  tags: ["staging", "daily"],
+  columns: {
+    order_id: "Natural key, one row per order.",
+    customer_id: "Owning customer.",
+    order_ts: "When the order was placed (earliest event ts).",
+    status: "Lower-cased lifecycle status.",
+    amount: "Order gross amount, NUMERIC.",
+    is_terminal: "True once the order reached a terminal status.",
+    order_date: "DATE(order_ts) in UTC, handy for partition joins."
+  }
+}
+
+select
+  order_id,
+  customer_id,
+  order_ts,
+  lower(status)            as status,
+  amount,
+  is_terminal,
+  date(order_ts)           as order_date
+from ${ref("orders")}
+-- staging.orders is already deduped to one row per order by the pandas transform,
+-- so we don't re-dedupe here. Just a typed projection + a derived date column.
+where order_id is not null

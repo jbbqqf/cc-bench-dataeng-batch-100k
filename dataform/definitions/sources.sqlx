@@ -1,0 +1,53 @@
+config {
+  type: "declaration",
+  description: "External source tables owned by the ingest layer (Python load jobs + Beam). Dataform only reads these."
+}
+
+-- ----------------------------------------------------------------------------
+-- Source declarations.
+--
+-- These are NOT built by Dataform. They are landed by the ingest path
+-- (orbit.bq load jobs + the Beam enrichment job) into orbit_raw, and by the
+-- pandas/Spark staging transforms into orbit_staging. We declare them here so
+-- the rest of the project can `ref()` them and so the DAG/lineage is complete.
+--
+-- HEADS UP: declarations inherit `defaultDatabase` from dataform.json unless
+-- you set `database:` explicitly. We pin raw/staging to vars below but the
+-- *project default* is what the marts land in -- double check that before a run.
+-- ----------------------------------------------------------------------------
+
+declare {
+  database: dataform.projectConfig.defaultDatabase,
+  schema: dataform.projectConfig.vars.rawSchema,
+  name: "raw_orders"
+}
+
+declare {
+  database: dataform.projectConfig.defaultDatabase,
+  schema: dataform.projectConfig.vars.rawSchema,
+  name: "raw_events"
+}
+
+declare {
+  database: dataform.projectConfig.defaultDatabase,
+  schema: dataform.projectConfig.vars.rawSchema,
+  name: "raw_payments"
+}
+
+declare {
+  database: dataform.projectConfig.defaultDatabase,
+  schema: dataform.projectConfig.vars.stagingSchema,
+  name: "orders"
+}
+
+declare {
+  database: dataform.projectConfig.defaultDatabase,
+  schema: dataform.projectConfig.vars.stagingSchema,
+  name: "sessions"
+}
+
+declare {
+  database: dataform.projectConfig.defaultDatabase,
+  schema: dataform.projectConfig.vars.stagingSchema,
+  name: "payments"
+}

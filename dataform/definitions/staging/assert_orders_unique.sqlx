@@ -1,0 +1,13 @@
+config {
+  type: "assertion",
+  tags: ["staging"],
+  description: "order_id must be unique in stg_orders -- if it fires the python dedupe upstream regressed."
+}
+
+-- returns the offending keys; assertion passes when zero rows come back
+select
+  order_id,
+  count(*) as n
+from ${ref("stg_orders")}
+group by order_id
+having count(*) > 1
