@@ -1,0 +1,19 @@
+config {
+  type: "view",
+  schema: dataform.projectConfig.vars.stagingSchema,
+  description: "Conformed clickstream sessions (output of the Spark sessionize job).",
+  tags: ["staging", "daily"]
+}
+
+select
+  user_id,
+  session_id,
+  session_start,
+  session_end,
+  event_count,
+  distinct_pages,
+  -- session length in seconds; sessionizer guarantees end >= start so this is >= 0
+  timestamp_diff(session_end, session_start, SECOND) as duration_s,
+  date(session_start)                                as session_date
+from ${ref("sessions")}
+where session_id is not null

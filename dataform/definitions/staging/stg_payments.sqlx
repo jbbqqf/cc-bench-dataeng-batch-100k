@@ -1,0 +1,27 @@
+config {
+  type: "view",
+  schema: dataform.projectConfig.vars.stagingSchema,
+  description: "Conformed payments. One row per payment attempt; a single order can have several (retries, partial captures).",
+  tags: ["staging", "daily"]
+}
+
+js {
+  // currencies we actually settle in; anything else is flagged for the
+  // finance ops queue rather than dropped silently.
+  const SETTLED_CCY = ["EUR", "GBP", "USD", "CHF"];
+}
+
+select
+  payment_id,
+  order_id,
+  customer_id,
+  payment_ts,
+  upper(currency)                                   as currency,
+  amount,
+  -- captured / authorized / failed / refunded
+  lower(status)                                     as status,
+  upper(currency) in (${SETTLED_CCY.map(c => `'${c}'`).join(", ")}) as is_settled_ccy,
+  -- last-touch ts from the source row; drives the incremental fact's high-water mark
+  updated_at
+from ${ref("payments")}
+where payment_id is not null
