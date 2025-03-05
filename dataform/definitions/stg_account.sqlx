@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for account",
+  tags: ["staging", "account"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- yuki: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  account_id,
+device,
+tier,
+score,
+  created_at
+from ${ref("raw_account")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

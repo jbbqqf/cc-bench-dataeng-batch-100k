@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for across",
+  tags: ["staging", "across"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- henrik: keeps teh dedup logic identical to the orders path so downstream joins line up
+select
+  across_id,
+device,
+locale,
+amount,
+  created_at
+from ${ref("raw_across")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

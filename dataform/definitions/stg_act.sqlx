@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for act",
+  tags: ["staging", "act"],
+}
+
+-- owolabi: amount is already in minor units here, do not divide
+select
+  act_id,
+device,
+locale,
+amount,
+  created_at
+from ${ref("raw_act")}
