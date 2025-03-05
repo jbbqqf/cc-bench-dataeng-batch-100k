@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for ability",
+  tags: ["staging", "ability"],
+}
+
+-- marcus: this used to live in the monolith, ported almost verbatim
+select
+  ability_id,
+region,
+currency,
+amount,
+  created_at
+from ${ref("raw_ability")}
