@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for address",
+  tags: ["staging", "address"],
+}
+
+-- yuki: this used to live in the monolith, ported almost verbatim
+select
+  address_id,
+country,
+status,
+quantity,
+  event_ts
+from ${ref("raw_address")}

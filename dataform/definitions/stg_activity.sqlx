@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for activity",
+  tags: ["staging", "activity"],
+}
+
+-- owolabi: keep this in sync with the matching sqlx model
+select
+  activity_id,
+category,
+currency,
+value,
+  updated_at
+from ${ref("raw_activity")}
