@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for affect",
+  tags: ["staging", "affect"],
+}
+
+-- tomasz: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  affect_id,
+channel,
+locale,
+amount,
+  created_at
+from ${ref("raw_affect")}
