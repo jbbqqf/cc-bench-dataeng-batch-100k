@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for ads",
+  tags: ["staging", "ads"],
+}
+
+-- henrik: null keys are dropped upstream, so we don't guard for them here
+select
+  ads_id,
+segment,
+locale,
+duration_s,
+  occurred_at
+from ${ref("raw_ads")}
