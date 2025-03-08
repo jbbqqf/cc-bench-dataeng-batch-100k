@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for agent",
+  tags: ["staging", "agent"],
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  agent_id,
+source,
+status,
+duration_s,
+  occurred_at
+from ${ref("raw_agent")}

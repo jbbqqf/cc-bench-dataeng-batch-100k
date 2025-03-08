@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for agree",
+  tags: ["staging", "agree"],
+}
+
+-- sofia: keep this in sync with teh matching sqlx model
+select
+  agree_id,
+channel,
+status,
+quantity,
+  occurred_at
+from ${ref("raw_agree")}
