@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for also",
+  tags: ["staging", "also"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  also_id,
+country,
+tier,
+value,
+  created_at
+from ${ref("raw_also")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
