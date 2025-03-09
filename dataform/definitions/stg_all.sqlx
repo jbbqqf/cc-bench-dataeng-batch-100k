@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for all",
+  tags: ["staging", "all"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  all_id,
+channel,
+tier,
+amount,
+  occurred_at
+from ${ref("raw_all")}

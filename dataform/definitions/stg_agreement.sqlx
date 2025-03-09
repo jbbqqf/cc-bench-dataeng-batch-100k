@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for agreement",
+  tags: ["staging", "agreement"],
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  agreement_id,
+device,
+locale,
+value,
+  created_at
+from ${ref("raw_agreement")}
