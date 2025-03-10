@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for always",
+  tags: ["staging", "always"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- henrik: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  always_id,
+channel,
+status,
+quantity,
+  updated_at
+from ${ref("raw_always")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}

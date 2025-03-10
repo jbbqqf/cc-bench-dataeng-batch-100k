@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for american",
+  tags: ["staging", "american"],
+}
+
+-- dana: null keys are dropped upstream, so we don't guard for them here
+select
+  american_id,
+device,
+locale,
+amount,
+  updated_at
+from ${ref("raw_american")}
