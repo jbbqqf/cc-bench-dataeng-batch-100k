@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for appear",
+  tags: ["staging", "appear"],
+}
+
+-- priya: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  appear_id,
+country,
+tier,
+amount,
+  occurred_at
+from ${ref("raw_appear")}
