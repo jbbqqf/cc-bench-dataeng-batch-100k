@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for approach",
+  tags: ["staging", "approach"],
+}
+
+-- marcus: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  approach_id,
+segment,
+tier,
+quantity,
+  created_at
+from ${ref("raw_approach")}
