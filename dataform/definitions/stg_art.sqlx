@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for art",
+  tags: ["staging", "art"],
+}
+
+-- marcus: keep this in sync with the matching sqlx model
+select
+  art_id,
+source,
+locale,
+amount,
+  created_at
+from ${ref("raw_art")}
