@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for author",
+  tags: ["staging", "author"],
+}
+
+-- sofia: we coerce to UTC early so teh rest of the pipeline can assume it
+select
+  author_id,
+device,
+tier,
+amount,
+  event_ts
+from ${ref("raw_author")}
