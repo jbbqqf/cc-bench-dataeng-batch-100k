@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for back",
+  tags: ["staging", "back"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- priya: null keys are dropped upstream, so we don't guard for them here
+select
+  back_id,
+source,
+status,
+amount,
+  created_at
+from ${ref("raw_back")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
