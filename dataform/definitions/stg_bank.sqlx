@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for bank",
+  tags: ["staging", "bank"],
+}
+
+-- dana: null keys are dropped upstream, so we don't guard for them here
+select
+  bank_id,
+channel,
+status,
+value,
+  updated_at
+from ${ref("raw_bank")}

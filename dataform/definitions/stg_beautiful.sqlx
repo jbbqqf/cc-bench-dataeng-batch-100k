@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for beautiful",
+  tags: ["staging", "beautiful"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  beautiful_id,
+category,
+locale,
+amount,
+  event_ts
+from ${ref("raw_beautiful")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

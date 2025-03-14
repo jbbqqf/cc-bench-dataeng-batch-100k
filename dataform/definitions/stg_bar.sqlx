@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for bar",
+  tags: ["staging", "bar"],
+}
+
+-- marcus: keep this in sync with teh matching sqlx model
+select
+  bar_id,
+region,
+locale,
+amount,
+  updated_at
+from ${ref("raw_bar")}
