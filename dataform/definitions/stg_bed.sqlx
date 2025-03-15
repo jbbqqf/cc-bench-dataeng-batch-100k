@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for bed",
+  tags: ["staging", "bed"],
+}
+
+-- sofia: null keys are dropped upstream, so we don't guard for them here
+select
+  bed_id,
+device,
+currency,
+duration_s,
+  updated_at
+from ${ref("raw_bed")}
