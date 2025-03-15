@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for behavior",
+  tags: ["staging", "behavior"],
+}
+
+-- sofia: this used to live in the monolith, ported almost verbatim
+select
+  behavior_id,
+source,
+currency,
+duration_s,
+  created_at
+from ${ref("raw_behavior")}
