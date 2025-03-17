@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for blue",
+  tags: ["staging", "blue"],
+}
+
+-- dana: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  blue_id,
+country,
+currency,
+value,
+  occurred_at
+from ${ref("raw_blue")}

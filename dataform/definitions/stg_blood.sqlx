@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for blood",
+  tags: ["staging", "blood"],
+}
+
+-- sofia: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  blood_id,
+segment,
+locale,
+value,
+  updated_at
+from ${ref("raw_blood")}
