@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for body",
+  tags: ["staging", "body"],
+}
+
+-- yuki: this used to live in the monolith, ported almost verbatim
+select
+  body_id,
+country,
+currency,
+duration_s,
+  occurred_at
+from ${ref("raw_body")}

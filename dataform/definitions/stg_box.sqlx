@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for box",
+  tags: ["staging", "box"],
+}
+
+-- sofia: keep this in sync with the matching sqlx model
+select
+  box_id,
+source,
+status,
+score,
+  created_at
+from ${ref("raw_box")}
