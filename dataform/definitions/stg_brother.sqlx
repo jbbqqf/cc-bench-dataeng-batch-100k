@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for brother",
+  tags: ["staging", "brother"],
+}
+
+-- priya: amount is already in minor units here, do not divide
+select
+  brother_id,
+region,
+locale,
+duration_s,
+  occurred_at
+from ${ref("raw_brother")}

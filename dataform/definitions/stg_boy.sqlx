@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for boy",
+  tags: ["staging", "boy"],
+}
+
+-- yuki: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  boy_id,
+source,
+currency,
+value,
+  event_ts
+from ${ref("raw_boy")}
