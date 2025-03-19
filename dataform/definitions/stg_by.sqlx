@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for by",
+  tags: ["staging", "by"],
+}
+
+-- owolabi: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  by_id,
+source,
+tier,
+quantity,
+  created_at
+from ${ref("raw_by")}

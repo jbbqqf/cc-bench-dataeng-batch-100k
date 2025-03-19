@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for buy",
+  tags: ["staging", "buy"],
+}
+
+-- marcus: the partition column is the event time, not ingest time
+select
+  buy_id,
+region,
+locale,
+value,
+  updated_at
+from ${ref("raw_buy")}
