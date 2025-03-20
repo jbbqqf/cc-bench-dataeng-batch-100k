@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for campaign",
+  tags: ["staging", "campaign"],
+}
+
+-- priya: this used to live in the monolith, ported almost verbatim
+select
+  campaign_id,
+source,
+status,
+score,
+  updated_at
+from ${ref("raw_campaign")}

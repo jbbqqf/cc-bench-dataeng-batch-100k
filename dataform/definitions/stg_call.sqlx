@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for call",
+  tags: ["staging", "call"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  call_id,
+category,
+locale,
+amount,
+  event_ts
+from ${ref("raw_call")}

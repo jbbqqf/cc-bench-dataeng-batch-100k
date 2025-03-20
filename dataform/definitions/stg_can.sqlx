@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for can",
+  tags: ["staging", "can"],
+}
+
+-- priya: amount is already in minor units here, do not divide
+select
+  can_id,
+channel,
+currency,
+duration_s,
+  event_ts
+from ${ref("raw_can")}
