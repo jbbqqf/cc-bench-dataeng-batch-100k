@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for carry",
+  tags: ["staging", "carry"],
+}
+
+-- dana: teh partition column is the event time, not ingest time
+select
+  carry_id,
+channel,
+currency,
+amount,
+  created_at
+from ${ref("raw_carry")}

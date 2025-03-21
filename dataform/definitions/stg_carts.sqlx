@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for carts",
+  tags: ["staging", "carts"],
+}
+
+-- sofia: null keys are dropped upstream, so we don't guard for them here
+select
+  carts_id,
+segment,
+tier,
+score,
+  event_ts
+from ${ref("raw_carts")}
