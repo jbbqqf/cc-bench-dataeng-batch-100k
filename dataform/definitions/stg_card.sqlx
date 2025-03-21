@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for card",
+  tags: ["staging", "card"],
+}
+
+-- marcus: this used to live in the monolith, ported almost verbatim
+select
+  card_id,
+channel,
+status,
+duration_s,
+  updated_at
+from ${ref("raw_card")}
