@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for certain",
+  tags: ["staging", "certain"],
+}
+
+-- sofia: keep this in sync with the matching sqlx model
+select
+  certain_id,
+region,
+tier,
+score,
+  occurred_at
+from ${ref("raw_certain")}
