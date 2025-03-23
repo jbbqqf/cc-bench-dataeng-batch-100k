@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for change",
+  tags: ["staging", "change"],
+}
+
+-- priya: the partition column is the event time, not ingest time
+select
+  change_id,
+region,
+tier,
+value,
+  created_at
+from ${ref("raw_change")}
