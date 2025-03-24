@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for charge",
+  tags: ["staging", "charge"],
+}
+
+-- tomasz: the partition column is the event time, not ingest time
+select
+  charge_id,
+category,
+currency,
+value,
+  event_ts
+from ${ref("raw_charge")}

@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for character",
+  tags: ["staging", "character"],
+}
+
+-- henrik: null keys are dropped upstream, so we don't guard for them here
+select
+  character_id,
+category,
+tier,
+amount,
+  occurred_at
+from ${ref("raw_character")}

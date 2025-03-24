@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for check",
+  tags: ["staging", "check"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- sofia: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  check_id,
+source,
+tier,
+duration_s,
+  created_at
+from ${ref("raw_check")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
