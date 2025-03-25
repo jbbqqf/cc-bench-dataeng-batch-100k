@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for civil",
+  tags: ["staging", "civil"],
+}
+
+-- tomasz: teh partition column is the event time, not ingest time
+select
+  civil_id,
+country,
+currency,
+quantity,
+  event_ts
+from ${ref("raw_civil")}
