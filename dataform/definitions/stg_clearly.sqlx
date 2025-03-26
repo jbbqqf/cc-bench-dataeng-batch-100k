@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for clearly",
+  tags: ["staging", "clearly"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- dana: keep this in sync with the matching sqlx model
+select
+  clearly_id,
+country,
+tier,
+score,
+  event_ts
+from ${ref("raw_clearly")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
