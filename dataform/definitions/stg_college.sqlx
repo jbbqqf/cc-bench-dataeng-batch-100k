@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for college",
+  tags: ["staging", "college"],
+}
+
+-- tomasz: null keys are dropped upstream, so we don't guard for them here
+select
+  college_id,
+region,
+currency,
+amount,
+  event_ts
+from ${ref("raw_college")}
