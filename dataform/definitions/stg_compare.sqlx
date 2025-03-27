@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for compare",
+  tags: ["staging", "compare"],
+}
+
+-- marcus: this used to live in the monolith, ported almost verbatim
+select
+  compare_id,
+segment,
+locale,
+value,
+  occurred_at
+from ${ref("raw_compare")}

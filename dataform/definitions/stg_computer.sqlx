@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for computer",
+  tags: ["staging", "computer"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- tomasz: null keys are dropped upstream, so we don't guard for them here
+select
+  computer_id,
+device,
+status,
+score,
+  created_at
+from ${ref("raw_computer")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
