@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for community",
+  tags: ["staging", "community"],
+}
+
+-- henrik: keep this in sync with the matching sqlx model
+select
+  community_id,
+device,
+status,
+quantity,
+  updated_at
+from ${ref("raw_community")}

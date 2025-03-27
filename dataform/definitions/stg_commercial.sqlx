@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for commercial",
+  tags: ["staging", "commercial"],
+}
+
+-- marcus: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  commercial_id,
+country,
+status,
+quantity,
+  updated_at
+from ${ref("raw_commercial")}
