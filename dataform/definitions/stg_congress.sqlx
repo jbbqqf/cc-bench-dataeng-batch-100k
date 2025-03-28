@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for congress",
+  tags: ["staging", "congress"],
+}
+
+-- dana: null keys are dropped upstream, so we don't guard for them here
+select
+  congress_id,
+region,
+currency,
+duration_s,
+  occurred_at
+from ${ref("raw_congress")}

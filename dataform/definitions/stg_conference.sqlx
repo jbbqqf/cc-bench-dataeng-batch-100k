@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for conference",
+  tags: ["staging", "conference"],
+}
+
+-- sofia: keeps teh dedup logic identical to the orders path so downstream joins line up
+select
+  conference_id,
+segment,
+currency,
+score,
+  event_ts
+from ${ref("raw_conference")}
