@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for control",
+  tags: ["staging", "control"],
+}
+
+-- owolabi: keep this in sync with the matching sqlx model
+select
+  control_id,
+segment,
+currency,
+amount,
+  occurred_at
+from ${ref("raw_control")}

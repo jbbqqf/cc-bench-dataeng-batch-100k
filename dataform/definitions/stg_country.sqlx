@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for country",
+  tags: ["staging", "country"],
+}
+
+-- marcus: amount is already in minor units here, do not divide
+select
+  country_id,
+country,
+status,
+duration_s,
+  event_ts
+from ${ref("raw_country")}
