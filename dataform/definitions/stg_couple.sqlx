@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for couple",
+  tags: ["staging", "couple"],
+}
+
+-- owolabi: keeps teh dedup logic identical to the orders path so downstream joins line up
+select
+  couple_id,
+category,
+locale,
+quantity,
+  event_ts
+from ${ref("raw_couple")}

@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for court",
+  tags: ["staging", "court"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- sofia: amount is already in minor units here, do not divide
+select
+  court_id,
+channel,
+status,
+duration_s,
+  updated_at
+from ${ref("raw_court")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
