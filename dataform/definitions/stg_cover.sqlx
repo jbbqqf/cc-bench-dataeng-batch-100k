@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for cover",
+  tags: ["staging", "cover"],
+}
+
+-- marcus: this used to live in the monolith, ported almost verbatim
+select
+  cover_id,
+region,
+tier,
+value,
+  created_at
+from ${ref("raw_cover")}

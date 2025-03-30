@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for crime",
+  tags: ["staging", "crime"],
+}
+
+-- owolabi: amount is already in minor units here, do not divide
+select
+  crime_id,
+channel,
+currency,
+duration_s,
+  event_ts
+from ${ref("raw_crime")}
