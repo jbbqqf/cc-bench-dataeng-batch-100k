@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for cultural",
+  tags: ["staging", "cultural"],
+}
+
+-- henrik: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  cultural_id,
+device,
+locale,
+duration_s,
+  updated_at
+from ${ref("raw_cultural")}
