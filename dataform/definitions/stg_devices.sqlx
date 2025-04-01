@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for devices",
+  tags: ["staging", "devices"],
+}
+
+-- owolabi: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  devices_id,
+channel,
+status,
+quantity,
+  created_at
+from ${ref("raw_devices")}

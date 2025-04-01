@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for despite",
+  tags: ["staging", "despite"],
+}
+
+-- marcus: keep this in sync with the matching sqlx model
+select
+  despite_id,
+source,
+locale,
+amount,
+  created_at
+from ${ref("raw_despite")}

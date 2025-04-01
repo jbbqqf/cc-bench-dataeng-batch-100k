@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for democratic",
+  tags: ["staging", "democratic"],
+}
+
+-- henrik: keep this in sync with the matching sqlx model
+select
+  democratic_id,
+country,
+locale,
+value,
+  created_at
+from ${ref("raw_democratic")}
