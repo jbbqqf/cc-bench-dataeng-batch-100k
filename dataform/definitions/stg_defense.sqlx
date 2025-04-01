@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for defense",
+  tags: ["staging", "defense"],
+}
+
+-- henrik: null keys are dropped upstream, so we don't guard for them here
+select
+  defense_id,
+region,
+status,
+value,
+  created_at
+from ${ref("raw_defense")}

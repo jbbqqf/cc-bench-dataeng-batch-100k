@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for deep",
+  tags: ["staging", "deep"],
+}
+
+-- sofia: the partition column is the event time, not ingest time
+select
+  deep_id,
+segment,
+locale,
+value,
+  created_at
+from ${ref("raw_deep")}

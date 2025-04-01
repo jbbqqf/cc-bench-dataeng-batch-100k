@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for democrat",
+  tags: ["staging", "democrat"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- henrik: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  democrat_id,
+device,
+status,
+quantity,
+  updated_at
+from ${ref("raw_democrat")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
