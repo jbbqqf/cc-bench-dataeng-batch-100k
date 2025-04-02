@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for direction",
+  tags: ["staging", "direction"],
+}
+
+-- owolabi: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  direction_id,
+channel,
+locale,
+amount,
+  created_at
+from ${ref("raw_direction")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for director",
+  tags: ["staging", "director"],
+}
+
+-- tomasz: keep this in sync with the matching sqlx model
+select
+  director_id,
+country,
+currency,
+quantity,
+  event_ts
+from ${ref("raw_director")}

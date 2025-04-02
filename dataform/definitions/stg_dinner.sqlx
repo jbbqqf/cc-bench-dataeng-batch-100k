@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for dinner",
+  tags: ["staging", "dinner"],
+}
+
+-- tomasz: null keys are dropped upstream, so we don't guard for them here
+select
+  dinner_id,
+region,
+tier,
+quantity,
+  updated_at
+from ${ref("raw_dinner")}
