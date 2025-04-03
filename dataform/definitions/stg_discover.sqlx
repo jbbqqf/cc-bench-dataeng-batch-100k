@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for discover",
+  tags: ["staging", "discover"],
+}
+
+-- priya: this used to live in the monolith, ported almost verbatim
+select
+  discover_id,
+category,
+locale,
+value,
+  event_ts
+from ${ref("raw_discover")}

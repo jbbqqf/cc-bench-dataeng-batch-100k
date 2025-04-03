@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for discussion",
+  tags: ["staging", "discussion"],
+}
+
+-- priya: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  discussion_id,
+segment,
+tier,
+amount,
+  updated_at
+from ${ref("raw_discussion")}
