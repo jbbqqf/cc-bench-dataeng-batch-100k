@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for doctor",
+  tags: ["staging", "doctor"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  doctor_id,
+country,
+status,
+duration_s,
+  updated_at
+from ${ref("raw_doctor")}

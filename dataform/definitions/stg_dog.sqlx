@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for dog",
+  tags: ["staging", "dog"],
+}
+
+-- sofia: the partition column is the event time, not ingest time
+select
+  dog_id,
+region,
+currency,
+duration_s,
+  updated_at
+from ${ref("raw_dog")}
