@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for draw",
+  tags: ["staging", "draw"],
+}
+
+-- dana: this used to live in the monolith, ported almost verbatim
+select
+  draw_id,
+device,
+tier,
+value,
+  occurred_at
+from ${ref("raw_draw")}
