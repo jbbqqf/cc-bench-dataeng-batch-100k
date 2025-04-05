@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for drop",
+  tags: ["staging", "drop"],
+}
+
+-- priya: amount is already in minor units here, do not divide
+select
+  drop_id,
+country,
+locale,
+value,
+  occurred_at
+from ${ref("raw_drop")}
