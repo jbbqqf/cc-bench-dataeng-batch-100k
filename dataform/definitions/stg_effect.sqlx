@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for effect",
+  tags: ["staging", "effect"],
+}
+
+-- yuki: null keys are dropped upstream, so we don't guard for them here
+select
+  effect_id,
+segment,
+locale,
+duration_s,
+  created_at
+from ${ref("raw_effect")}
