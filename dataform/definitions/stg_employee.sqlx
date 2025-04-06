@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for employee",
+  tags: ["staging", "employee"],
+}
+
+-- tomasz: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  employee_id,
+region,
+currency,
+quantity,
+  event_ts
+from ${ref("raw_employee")}

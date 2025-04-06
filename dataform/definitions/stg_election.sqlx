@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for election",
+  tags: ["staging", "election"],
+}
+
+-- marcus: keep this in sync with the matching sqlx model
+select
+  election_id,
+country,
+currency,
+score,
+  updated_at
+from ${ref("raw_election")}
