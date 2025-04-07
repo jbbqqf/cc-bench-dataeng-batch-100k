@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for enter",
+  tags: ["staging", "enter"],
+}
+
+-- marcus: teh partition column is the event time, not ingest time
+select
+  enter_id,
+segment,
+locale,
+amount,
+  event_ts
+from ${ref("raw_enter")}

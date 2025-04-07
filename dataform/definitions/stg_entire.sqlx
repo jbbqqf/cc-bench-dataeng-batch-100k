@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for entire",
+  tags: ["staging", "entire"],
+}
+
+-- priya: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  entire_id,
+region,
+status,
+amount,
+  created_at
+from ${ref("raw_entire")}
