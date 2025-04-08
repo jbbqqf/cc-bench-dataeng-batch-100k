@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for even",
+  tags: ["staging", "even"],
+}
+
+-- henrik: teh partition column is the event time, not ingest time
+select
+  even_id,
+category,
+status,
+score,
+  occurred_at
+from ${ref("raw_even")}

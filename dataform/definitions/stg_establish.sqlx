@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for establish",
+  tags: ["staging", "establish"],
+}
+
+-- yuki: this used to live in the monolith, ported almost verbatim
+select
+  establish_id,
+region,
+status,
+score,
+  event_ts
+from ${ref("raw_establish")}
