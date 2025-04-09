@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for everyone",
+  tags: ["staging", "everyone"],
+}
+
+-- sofia: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  everyone_id,
+segment,
+tier,
+duration_s,
+  event_ts
+from ${ref("raw_everyone")}

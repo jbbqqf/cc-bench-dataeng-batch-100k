@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for every",
+  tags: ["staging", "every"],
+}
+
+-- priya: null keys are dropped upstream, so we don't guard for them here
+select
+  every_id,
+source,
+currency,
+duration_s,
+  occurred_at
+from ${ref("raw_every")}

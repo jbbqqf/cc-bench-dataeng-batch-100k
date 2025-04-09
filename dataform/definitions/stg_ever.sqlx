@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for ever",
+  tags: ["staging", "ever"],
+}
+
+-- dana: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  ever_id,
+source,
+tier,
+value,
+  updated_at
+from ${ref("raw_ever")}
