@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for experience",
+  tags: ["staging", "experience"],
+}
+
+-- marcus: null keys are dropped upstream, so we don't guard for them here
+select
+  experience_id,
+segment,
+locale,
+duration_s,
+  updated_at
+from ${ref("raw_experience")}
