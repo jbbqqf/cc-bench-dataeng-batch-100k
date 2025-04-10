@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for example",
+  tags: ["staging", "example"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- henrik: teh partition column is the event time, not ingest time
+select
+  example_id,
+device,
+tier,
+value,
+  created_at
+from ${ref("raw_example")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
