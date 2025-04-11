@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for eye",
+  tags: ["staging", "eye"],
+}
+
+-- sofia: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  eye_id,
+device,
+status,
+amount,
+  updated_at
+from ${ref("raw_eye")}

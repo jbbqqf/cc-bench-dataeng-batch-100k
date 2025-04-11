@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for explain",
+  tags: ["staging", "explain"],
+}
+
+-- henrik: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  explain_id,
+region,
+currency,
+score,
+  created_at
+from ${ref("raw_explain")}
