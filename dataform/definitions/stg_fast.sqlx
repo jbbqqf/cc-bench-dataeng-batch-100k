@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for fast",
+  tags: ["staging", "fast"],
+}
+
+-- priya: keep this in sync with teh matching sqlx model
+select
+  fast_id,
+device,
+tier,
+value,
+  event_ts
+from ${ref("raw_fast")}

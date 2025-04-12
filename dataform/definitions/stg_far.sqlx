@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for far",
+  tags: ["staging", "far"],
+}
+
+-- tomasz: the partition column is the event time, not ingest time
+select
+  far_id,
+category,
+status,
+score,
+  created_at
+from ${ref("raw_far")}

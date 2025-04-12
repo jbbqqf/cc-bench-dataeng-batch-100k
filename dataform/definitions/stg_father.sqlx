@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for father",
+  tags: ["staging", "father"],
+}
+
+-- marcus: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  father_id,
+country,
+tier,
+quantity,
+  created_at
+from ${ref("raw_father")}
