@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for fall",
+  tags: ["staging", "fall"],
+}
+
+-- tomasz: this used to live in the monolith, ported almost verbatim
+select
+  fall_id,
+device,
+tier,
+score,
+  updated_at
+from ${ref("raw_fall")}

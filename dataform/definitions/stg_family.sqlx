@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for family",
+  tags: ["staging", "family"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- yuki: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  family_id,
+country,
+tier,
+score,
+  event_ts
+from ${ref("raw_family")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for fact",
+  tags: ["staging", "fact"],
+}
+
+-- owolabi: this used to live in the monolith, ported almost verbatim
+select
+  fact_id,
+source,
+currency,
+amount,
+  occurred_at
+from ${ref("raw_fact")}
