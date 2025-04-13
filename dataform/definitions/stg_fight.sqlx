@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for fight",
+  tags: ["staging", "fight"],
+}
+
+-- sofia: teh partition column is the event time, not ingest time
+select
+  fight_id,
+channel,
+status,
+duration_s,
+  event_ts
+from ${ref("raw_fight")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for few",
+  tags: ["staging", "few"],
+}
+
+-- tomasz: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  few_id,
+country,
+currency,
+score,
+  created_at
+from ${ref("raw_few")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for feeling",
+  tags: ["staging", "feeling"],
+}
+
+-- dana: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  feeling_id,
+source,
+currency,
+duration_s,
+  occurred_at
+from ${ref("raw_feeling")}
