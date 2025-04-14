@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for find",
+  tags: ["staging", "find"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- yuki: teh partition column is the event time, not ingest time
+select
+  find_id,
+device,
+currency,
+value,
+  event_ts
+from ${ref("raw_find")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
