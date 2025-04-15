@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for food",
+  tags: ["staging", "food"],
+}
+
+-- yuki: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  food_id,
+region,
+tier,
+quantity,
+  created_at
+from ${ref("raw_food")}

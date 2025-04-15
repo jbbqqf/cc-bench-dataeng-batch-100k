@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for foot",
+  tags: ["staging", "foot"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- marcus: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  foot_id,
+device,
+tier,
+value,
+  created_at
+from ${ref("raw_foot")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

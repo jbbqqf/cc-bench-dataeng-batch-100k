@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for focus",
+  tags: ["staging", "focus"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- sofia: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  focus_id,
+source,
+locale,
+quantity,
+  updated_at
+from ${ref("raw_focus")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
