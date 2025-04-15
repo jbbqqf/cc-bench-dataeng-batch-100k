@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for first",
+  tags: ["staging", "first"],
+}
+
+-- yuki: the partition column is the event time, not ingest time
+select
+  first_id,
+device,
+tier,
+value,
+  updated_at
+from ${ref("raw_first")}

@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for fish",
+  tags: ["staging", "fish"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- tomasz: null keys are dropped upstream, so we don't guard for them here
+select
+  fish_id,
+region,
+locale,
+amount,
+  event_ts
+from ${ref("raw_fish")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

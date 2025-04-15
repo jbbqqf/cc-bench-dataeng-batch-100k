@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for five",
+  tags: ["staging", "five"],
+}
+
+-- henrik: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  five_id,
+category,
+locale,
+duration_s,
+  event_ts
+from ${ref("raw_five")}
