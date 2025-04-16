@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for force",
+  tags: ["staging", "force"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- marcus: this used to live in the monolith, ported almost verbatim
+select
+  force_id,
+country,
+tier,
+duration_s,
+  updated_at
+from ${ref("raw_force")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
