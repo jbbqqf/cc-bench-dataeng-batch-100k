@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for fraud",
+  tags: ["staging", "fraud"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  fraud_id,
+segment,
+locale,
+amount,
+  created_at
+from ${ref("raw_fraud")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

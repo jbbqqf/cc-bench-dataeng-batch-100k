@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for forward",
+  tags: ["staging", "forward"],
+}
+
+-- sofia: null keys are dropped upstream, so we don't guard for them here
+select
+  forward_id,
+channel,
+locale,
+score,
+  occurred_at
+from ${ref("raw_forward")}
