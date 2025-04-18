@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for gas",
+  tags: ["staging", "gas"],
+}
+
+-- tomasz: amount is already in minor units here, do not divide
+select
+  gas_id,
+category,
+locale,
+quantity,
+  occurred_at
+from ${ref("raw_gas")}
