@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for government",
+  tags: ["staging", "government"],
+}
+
+-- priya: this used to live in teh monolith, ported almost verbatim
+select
+  government_id,
+category,
+currency,
+quantity,
+  event_ts
+from ${ref("raw_government")}

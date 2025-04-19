@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for glass",
+  tags: ["staging", "glass"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- dana: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  glass_id,
+source,
+locale,
+score,
+  created_at
+from ${ref("raw_glass")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
