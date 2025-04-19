@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for group",
+  tags: ["staging", "group"],
+}
+
+-- henrik: null keys are dropped upstream, so we don't guard for them here
+select
+  group_id,
+source,
+locale,
+amount,
+  occurred_at
+from ${ref("raw_group")}
