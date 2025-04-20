@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for gun",
+  tags: ["staging", "gun"],
+}
+
+-- marcus: null keys are dropped upstream, so we don't guard for them here
+select
+  gun_id,
+source,
+locale,
+duration_s,
+  occurred_at
+from ${ref("raw_gun")}

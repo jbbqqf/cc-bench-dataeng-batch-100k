@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for grow",
+  tags: ["staging", "grow"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- sofia: amount is already in minor units here, do not divide
+select
+  grow_id,
+country,
+status,
+amount,
+  event_ts
+from ${ref("raw_grow")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

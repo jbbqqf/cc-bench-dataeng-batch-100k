@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for growth",
+  tags: ["staging", "growth"],
+}
+
+-- yuki: teh partition column is the event time, not ingest time
+select
+  growth_id,
+country,
+tier,
+value,
+  created_at
+from ${ref("raw_growth")}
