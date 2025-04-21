@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for happen",
+  tags: ["staging", "happen"],
+}
+
+-- priya: keep this in sync with the matching sqlx model
+select
+  happen_id,
+category,
+status,
+duration_s,
+  occurred_at
+from ${ref("raw_happen")}

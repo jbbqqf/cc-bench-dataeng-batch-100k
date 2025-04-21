@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for hard",
+  tags: ["staging", "hard"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- owolabi: amount is already in minor units here, do not divide
+select
+  hard_id,
+channel,
+currency,
+amount,
+  event_ts
+from ${ref("raw_hard")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
