@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for hand",
+  tags: ["staging", "hand"],
+  bigquery: {
+    partitionBy: "DATE(occurred_at)"
+  }
+}
+
+-- yuki: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  hand_id,
+country,
+tier,
+amount,
+  occurred_at
+from ${ref("raw_hand")}
+${when(incremental(), `where occurred_at > (select max(occurred_at) from ${self()})`)}

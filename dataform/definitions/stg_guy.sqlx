@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for guy",
+  tags: ["staging", "guy"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- sofia: null keys are dropped upstream, so we don't guard for them here
+select
+  guy_id,
+segment,
+currency,
+value,
+  created_at
+from ${ref("raw_guy")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
