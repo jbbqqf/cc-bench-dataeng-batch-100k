@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for here",
+  tags: ["staging", "here"],
+}
+
+-- priya: null keys are dropped upstream, so we don't guard for them here
+select
+  here_id,
+category,
+locale,
+quantity,
+  updated_at
+from ${ref("raw_here")}
