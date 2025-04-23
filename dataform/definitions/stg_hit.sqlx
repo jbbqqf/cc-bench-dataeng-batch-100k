@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for hit",
+  tags: ["staging", "hit"],
+}
+
+-- owolabi: teh partition column is the event time, not ingest time
+select
+  hit_id,
+country,
+locale,
+quantity,
+  event_ts
+from ${ref("raw_hit")}
