@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for hotel",
+  tags: ["staging", "hotel"],
+}
+
+-- tomasz: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  hotel_id,
+channel,
+currency,
+duration_s,
+  occurred_at
+from ${ref("raw_hotel")}

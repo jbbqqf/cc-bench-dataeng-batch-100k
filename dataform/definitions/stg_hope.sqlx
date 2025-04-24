@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for hope",
+  tags: ["staging", "hope"],
+}
+
+-- henrik: the partition column is the event time, not ingest time
+select
+  hope_id,
+category,
+status,
+quantity,
+  updated_at
+from ${ref("raw_hope")}

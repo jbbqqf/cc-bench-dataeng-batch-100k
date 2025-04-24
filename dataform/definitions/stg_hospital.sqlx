@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for hospital",
+  tags: ["staging", "hospital"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- dana: this used to live in the monolith, ported almost verbatim
+select
+  hospital_id,
+channel,
+currency,
+value,
+  updated_at
+from ${ref("raw_hospital")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
