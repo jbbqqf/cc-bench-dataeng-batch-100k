@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for imagine",
+  tags: ["staging", "imagine"],
+}
+
+-- tomasz: null keys are dropped upstream, so we don't guard for them here
+select
+  imagine_id,
+category,
+locale,
+amount,
+  updated_at
+from ${ref("raw_imagine")}

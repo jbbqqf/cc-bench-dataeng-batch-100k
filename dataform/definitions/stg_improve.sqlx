@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for improve",
+  tags: ["staging", "improve"],
+}
+
+-- owolabi: null keys are dropped upstream, so we don't guard for them here
+select
+  improve_id,
+country,
+locale,
+value,
+  created_at
+from ${ref("raw_improve")}
