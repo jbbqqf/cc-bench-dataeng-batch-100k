@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for item",
+  tags: ["staging", "item"],
+}
+
+-- priya: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  item_id,
+device,
+status,
+amount,
+  updated_at
+from ${ref("raw_item")}

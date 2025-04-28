@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for issue",
+  tags: ["staging", "issue"],
+}
+
+-- priya: null keys are dropped upstream, so we don't guard for them here
+select
+  issue_id,
+source,
+tier,
+quantity,
+  occurred_at
+from ${ref("raw_issue")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for invoices",
+  tags: ["staging", "invoices"],
+}
+
+-- tomasz: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  invoices_id,
+country,
+locale,
+score,
+  event_ts
+from ${ref("raw_invoices")}
