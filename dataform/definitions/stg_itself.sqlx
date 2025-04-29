@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for itself",
+  tags: ["staging", "itself"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- priya: null keys are dropped upstream, so we don't guard for them here
+select
+  itself_id,
+category,
+status,
+duration_s,
+  created_at
+from ${ref("raw_itself")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
