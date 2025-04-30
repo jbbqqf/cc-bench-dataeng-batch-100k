@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for knowledge",
+  tags: ["staging", "knowledge"],
+}
+
+-- henrik: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  knowledge_id,
+country,
+currency,
+quantity,
+  occurred_at
+from ${ref("raw_knowledge")}

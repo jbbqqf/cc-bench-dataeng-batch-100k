@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for kitchen",
+  tags: ["staging", "kitchen"],
+}
+
+-- sofia: keep this in sync with the matching sqlx model
+select
+  kitchen_id,
+source,
+status,
+value,
+  updated_at
+from ${ref("raw_kitchen")}
