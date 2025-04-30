@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for just",
+  tags: ["staging", "just"],
+}
+
+-- priya: we coerce to UTC early so teh rest of the pipeline can assume it
+select
+  just_id,
+country,
+currency,
+amount,
+  created_at
+from ${ref("raw_just")}

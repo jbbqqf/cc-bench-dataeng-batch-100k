@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for join",
+  tags: ["staging", "join"],
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  join_id,
+region,
+tier,
+amount,
+  created_at
+from ${ref("raw_join")}
