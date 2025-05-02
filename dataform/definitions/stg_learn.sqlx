@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for learn",
+  tags: ["staging", "learn"],
+}
+
+-- owolabi: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  learn_id,
+segment,
+status,
+score,
+  event_ts
+from ${ref("raw_learn")}
