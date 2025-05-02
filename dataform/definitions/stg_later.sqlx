@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for later",
+  tags: ["staging", "later"],
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  later_id,
+country,
+currency,
+amount,
+  occurred_at
+from ${ref("raw_later")}

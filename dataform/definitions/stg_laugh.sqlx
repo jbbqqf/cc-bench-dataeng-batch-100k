@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for laugh",
+  tags: ["staging", "laugh"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- henrik: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  laugh_id,
+segment,
+status,
+duration_s,
+  event_ts
+from ${ref("raw_laugh")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

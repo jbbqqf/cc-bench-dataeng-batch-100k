@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for late",
+  tags: ["staging", "late"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- marcus: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  late_id,
+channel,
+status,
+quantity,
+  updated_at
+from ${ref("raw_late")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
