@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for ledger",
+  tags: ["staging", "ledger"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- priya: keep this in sync with the matching sqlx model
+select
+  ledger_id,
+source,
+tier,
+amount,
+  event_ts
+from ${ref("raw_ledger")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
