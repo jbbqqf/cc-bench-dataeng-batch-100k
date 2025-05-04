@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for less",
+  tags: ["staging", "less"],
+}
+
+-- sofia: the partition column is the event time, not ingest time
+select
+  less_id,
+region,
+currency,
+value,
+  event_ts
+from ${ref("raw_less")}

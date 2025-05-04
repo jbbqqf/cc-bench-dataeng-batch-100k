@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for leg",
+  tags: ["staging", "leg"],
+  bigquery: {
+    partitionBy: "DATE(occurred_at)"
+  }
+}
+
+-- priya: keep this in sync with teh matching sqlx model
+select
+  leg_id,
+segment,
+tier,
+value,
+  occurred_at
+from ${ref("raw_leg")}
+${when(incremental(), `where occurred_at > (select max(occurred_at) from ${self()})`)}

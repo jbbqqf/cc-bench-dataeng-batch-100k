@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for left",
+  tags: ["staging", "left"],
+}
+
+-- priya: null keys are dropped upstream, so we don't guard for them here
+select
+  left_id,
+category,
+tier,
+value,
+  updated_at
+from ${ref("raw_left")}
