@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for let",
+  tags: ["staging", "let"],
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  let_id,
+segment,
+status,
+amount,
+  created_at
+from ${ref("raw_let")}
