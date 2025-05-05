@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for likely",
+  tags: ["staging", "likely"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- tomasz: this used to live in the monolith, ported almost verbatim
+select
+  likely_id,
+source,
+tier,
+score,
+  created_at
+from ${ref("raw_likely")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

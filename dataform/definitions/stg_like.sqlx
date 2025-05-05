@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for like",
+  tags: ["staging", "like"],
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  like_id,
+region,
+locale,
+quantity,
+  updated_at
+from ${ref("raw_like")}

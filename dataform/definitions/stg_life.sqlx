@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for life",
+  tags: ["staging", "life"],
+}
+
+-- marcus: keep this in sync with the matching sqlx model
+select
+  life_id,
+channel,
+status,
+value,
+  occurred_at
+from ${ref("raw_life")}
