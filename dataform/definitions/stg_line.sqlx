@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for line",
+  tags: ["staging", "line"],
+}
+
+-- marcus: null keys are dropped upstream, so we don't guard for them here
+select
+  line_id,
+segment,
+currency,
+quantity,
+  created_at
+from ${ref("raw_line")}

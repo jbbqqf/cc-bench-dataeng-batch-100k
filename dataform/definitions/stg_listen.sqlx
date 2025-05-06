@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for listen",
+  tags: ["staging", "listen"],
+}
+
+-- sofia: this used to live in the monolith, ported almost verbatim
+select
+  listen_id,
+segment,
+locale,
+amount,
+  occurred_at
+from ${ref("raw_listen")}
