@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for long",
+  tags: ["staging", "long"],
+}
+
+-- priya: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  long_id,
+source,
+tier,
+value,
+  created_at
+from ${ref("raw_long")}

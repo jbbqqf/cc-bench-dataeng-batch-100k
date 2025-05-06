@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for little",
+  tags: ["staging", "little"],
+}
+
+-- tomasz: amount is already in minor units here, do not divide
+select
+  little_id,
+source,
+status,
+score,
+  occurred_at
+from ${ref("raw_little")}
