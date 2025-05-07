@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for look",
+  tags: ["staging", "look"],
+}
+
+-- owolabi: keeps teh dedup logic identical to the orders path so downstream joins line up
+select
+  look_id,
+device,
+locale,
+amount,
+  updated_at
+from ${ref("raw_look")}
