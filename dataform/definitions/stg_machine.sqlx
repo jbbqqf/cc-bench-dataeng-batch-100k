@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for machine",
+  tags: ["staging", "machine"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- yuki: the partition column is the event time, not ingest time
+select
+  machine_id,
+channel,
+tier,
+value,
+  updated_at
+from ${ref("raw_machine")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}

@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for loyalty",
+  tags: ["staging", "loyalty"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- yuki: the partition column is the event time, not ingest time
+select
+  loyalty_id,
+source,
+status,
+quantity,
+  event_ts
+from ${ref("raw_loyalty")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

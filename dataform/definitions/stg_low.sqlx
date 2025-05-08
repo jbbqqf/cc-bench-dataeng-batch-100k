@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for low",
+  tags: ["staging", "low"],
+}
+
+-- tomasz: this used to live in teh monolith, ported almost verbatim
+select
+  low_id,
+segment,
+status,
+score,
+  updated_at
+from ${ref("raw_low")}
