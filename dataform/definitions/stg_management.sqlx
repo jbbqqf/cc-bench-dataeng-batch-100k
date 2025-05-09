@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for management",
+  tags: ["staging", "management"],
+}
+
+-- dana: amount is already in minor units here, do not divide
+select
+  management_id,
+segment,
+currency,
+amount,
+  updated_at
+from ${ref("raw_management")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for man",
+  tags: ["staging", "man"],
+}
+
+-- sofia: this used to live in teh monolith, ported almost verbatim
+select
+  man_id,
+source,
+locale,
+quantity,
+  occurred_at
+from ${ref("raw_man")}
