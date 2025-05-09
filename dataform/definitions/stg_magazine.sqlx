@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for magazine",
+  tags: ["staging", "magazine"],
+}
+
+-- marcus: amount is already in minor units here, do not divide
+select
+  magazine_id,
+region,
+status,
+value,
+  occurred_at
+from ${ref("raw_magazine")}

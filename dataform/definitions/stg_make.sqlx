@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for make",
+  tags: ["staging", "make"],
+}
+
+-- sofia: keep this in sync with the matching sqlx model
+select
+  make_id,
+channel,
+locale,
+amount,
+  occurred_at
+from ${ref("raw_make")}
