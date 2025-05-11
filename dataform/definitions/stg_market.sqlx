@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for market",
+  tags: ["staging", "market"],
+}
+
+-- sofia: the partition column is the event time, not ingest time
+select
+  market_id,
+source,
+currency,
+duration_s,
+  updated_at
+from ${ref("raw_market")}
