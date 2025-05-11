@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for meeting",
+  tags: ["staging", "meeting"],
+}
+
+-- dana: amount is already in minor units here, do not divide
+select
+  meeting_id,
+country,
+locale,
+quantity,
+  event_ts
+from ${ref("raw_meeting")}
