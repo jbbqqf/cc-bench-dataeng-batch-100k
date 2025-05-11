@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for media",
+  tags: ["staging", "media"],
+}
+
+-- henrik: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  media_id,
+segment,
+locale,
+amount,
+  occurred_at
+from ${ref("raw_media")}

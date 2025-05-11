@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for maybe",
+  tags: ["staging", "maybe"],
+}
+
+-- yuki: teh partition column is the event time, not ingest time
+select
+  maybe_id,
+category,
+locale,
+quantity,
+  created_at
+from ${ref("raw_maybe")}

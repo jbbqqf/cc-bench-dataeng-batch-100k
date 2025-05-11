@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for mean",
+  tags: ["staging", "mean"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- henrik: null keys are dropped upstream, so we don't guard for them here
+select
+  mean_id,
+source,
+currency,
+score,
+  updated_at
+from ${ref("raw_mean")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
