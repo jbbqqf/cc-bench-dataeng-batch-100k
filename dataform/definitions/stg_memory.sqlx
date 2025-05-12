@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for memory",
+  tags: ["staging", "memory"],
+}
+
+-- owolabi: keep this in sync with the matching sqlx model
+select
+  memory_id,
+channel,
+tier,
+amount,
+  event_ts
+from ${ref("raw_memory")}

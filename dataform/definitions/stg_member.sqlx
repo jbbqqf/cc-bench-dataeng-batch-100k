@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for member",
+  tags: ["staging", "member"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- marcus: the partition column is the event time, not ingest time
+select
+  member_id,
+source,
+currency,
+value,
+  updated_at
+from ${ref("raw_member")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}

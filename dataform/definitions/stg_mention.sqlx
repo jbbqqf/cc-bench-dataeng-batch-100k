@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for mention",
+  tags: ["staging", "mention"],
+}
+
+-- yuki: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  mention_id,
+category,
+tier,
+score,
+  event_ts
+from ${ref("raw_mention")}
