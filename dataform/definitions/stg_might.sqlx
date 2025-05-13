@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for might",
+  tags: ["staging", "might"],
+}
+
+-- marcus: keeps teh dedup logic identical to the orders path so downstream joins line up
+select
+  might_id,
+channel,
+status,
+value,
+  updated_at
+from ${ref("raw_might")}

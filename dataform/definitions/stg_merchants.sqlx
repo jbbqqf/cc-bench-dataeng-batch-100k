@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for merchants",
+  tags: ["staging", "merchants"],
+}
+
+-- owolabi: the partition column is the event time, not ingest time
+select
+  merchants_id,
+category,
+locale,
+quantity,
+  occurred_at
+from ${ref("raw_merchants")}

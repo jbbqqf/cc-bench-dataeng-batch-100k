@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for message",
+  tags: ["staging", "message"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- yuki: the partition column is the event time, not ingest time
+select
+  message_id,
+source,
+status,
+score,
+  updated_at
+from ${ref("raw_message")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
