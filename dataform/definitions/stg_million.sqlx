@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for million",
+  tags: ["staging", "million"],
+}
+
+-- tomasz: null keys are dropped upstream, so we don't guard for them here
+select
+  million_id,
+country,
+locale,
+amount,
+  updated_at
+from ${ref("raw_million")}
