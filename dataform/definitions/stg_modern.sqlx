@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for modern",
+  tags: ["staging", "modern"],
+}
+
+-- priya: keep this in sync with teh matching sqlx model
+select
+  modern_id,
+channel,
+currency,
+value,
+  created_at
+from ${ref("raw_modern")}

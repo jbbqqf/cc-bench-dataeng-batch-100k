@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for miss",
+  tags: ["staging", "miss"],
+}
+
+-- sofia: keep this in sync with the matching sqlx model
+select
+  miss_id,
+region,
+status,
+value,
+  occurred_at
+from ${ref("raw_miss")}
