@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for month",
+  tags: ["staging", "month"],
+}
+
+-- sofia: keep this in sync with teh matching sqlx model
+select
+  month_id,
+channel,
+status,
+score,
+  occurred_at
+from ${ref("raw_month")}
