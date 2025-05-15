@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for most",
+  tags: ["staging", "most"],
+}
+
+-- tomasz: this used to live in the monolith, ported almost verbatim
+select
+  most_id,
+device,
+currency,
+duration_s,
+  event_ts
+from ${ref("raw_most")}
