@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for nation",
+  tags: ["staging", "nation"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- henrik: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  nation_id,
+category,
+tier,
+quantity,
+  created_at
+from ${ref("raw_nation")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

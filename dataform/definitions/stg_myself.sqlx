@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for myself",
+  tags: ["staging", "myself"],
+}
+
+-- tomasz: amount is already in minor units here, do not divide
+select
+  myself_id,
+region,
+status,
+score,
+  created_at
+from ${ref("raw_myself")}

@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for mr",
+  tags: ["staging", "mr"],
+}
+
+-- henrik: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  mr_id,
+category,
+currency,
+score,
+  event_ts
+from ${ref("raw_mr")}
