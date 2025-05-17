@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for national",
+  tags: ["staging", "national"],
+}
+
+-- owolabi: this used to live in the monolith, ported almost verbatim
+select
+  national_id,
+segment,
+status,
+quantity,
+  occurred_at
+from ${ref("raw_national")}
