@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for newspaper",
+  tags: ["staging", "newspaper"],
+}
+
+-- sofia: this used to live in the monolith, ported almost verbatim
+select
+  newspaper_id,
+source,
+locale,
+duration_s,
+  event_ts
+from ${ref("raw_newspaper")}

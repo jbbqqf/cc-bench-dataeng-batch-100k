@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for new",
+  tags: ["staging", "new"],
+}
+
+-- tomasz: the partition column is the event time, not ingest time
+select
+  new_id,
+segment,
+status,
+amount,
+  event_ts
+from ${ref("raw_new")}
