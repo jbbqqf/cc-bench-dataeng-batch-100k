@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for none",
+  tags: ["staging", "none"],
+}
+
+-- henrik: the partition column is the event time, not ingest time
+select
+  none_id,
+country,
+locale,
+amount,
+  created_at
+from ${ref("raw_none")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for night",
+  tags: ["staging", "night"],
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  night_id,
+device,
+tier,
+value,
+  created_at
+from ${ref("raw_night")}
