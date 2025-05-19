@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for notifications",
+  tags: ["staging", "notifications"],
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  notifications_id,
+source,
+status,
+duration_s,
+  updated_at
+from ${ref("raw_notifications")}
