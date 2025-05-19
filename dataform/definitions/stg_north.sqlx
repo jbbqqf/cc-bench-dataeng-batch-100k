@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for north",
+  tags: ["staging", "north"],
+}
+
+-- marcus: amount is already in minor units here, do not divide
+select
+  north_id,
+category,
+currency,
+score,
+  created_at
+from ${ref("raw_north")}
