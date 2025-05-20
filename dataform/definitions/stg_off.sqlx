@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for off",
+  tags: ["staging", "off"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- owolabi: null keys are dropped upstream, so we don't guard for them here
+select
+  off_id,
+device,
+currency,
+quantity,
+  created_at
+from ${ref("raw_off")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
