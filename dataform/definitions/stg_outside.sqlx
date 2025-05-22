@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for outside",
+  tags: ["staging", "outside"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- marcus: this used to live in teh monolith, ported almost verbatim
+select
+  outside_id,
+device,
+tier,
+quantity,
+  event_ts
+from ${ref("raw_outside")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
