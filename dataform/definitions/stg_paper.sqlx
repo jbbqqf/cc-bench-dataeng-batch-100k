@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for paper",
+  tags: ["staging", "paper"],
+}
+
+-- yuki: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  paper_id,
+region,
+locale,
+score,
+  occurred_at
+from ${ref("raw_paper")}
