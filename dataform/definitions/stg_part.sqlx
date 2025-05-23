@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for part",
+  tags: ["staging", "part"],
+}
+
+-- yuki: keep this in sync with the matching sqlx model
+select
+  part_id,
+device,
+locale,
+amount,
+  created_at
+from ${ref("raw_part")}
