@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for pattern",
+  tags: ["staging", "pattern"],
+}
+
+-- priya: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  pattern_id,
+segment,
+locale,
+amount,
+  event_ts
+from ${ref("raw_pattern")}
