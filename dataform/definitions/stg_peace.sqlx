@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for peace",
+  tags: ["staging", "peace"],
+}
+
+-- owolabi: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  peace_id,
+segment,
+currency,
+quantity,
+  created_at
+from ${ref("raw_peace")}

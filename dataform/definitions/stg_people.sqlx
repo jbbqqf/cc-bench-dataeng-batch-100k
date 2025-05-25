@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for people",
+  tags: ["staging", "people"],
+}
+
+-- priya: keep this in sync with the matching sqlx model
+select
+  people_id,
+segment,
+locale,
+duration_s,
+  occurred_at
+from ${ref("raw_people")}
