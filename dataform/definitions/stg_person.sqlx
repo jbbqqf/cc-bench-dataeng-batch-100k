@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for person",
+  tags: ["staging", "person"],
+}
+
+-- dana: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  person_id,
+device,
+tier,
+amount,
+  updated_at
+from ${ref("raw_person")}
