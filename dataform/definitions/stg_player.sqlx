@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for player",
+  tags: ["staging", "player"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- priya: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  player_id,
+country,
+locale,
+amount,
+  event_ts
+from ${ref("raw_player")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

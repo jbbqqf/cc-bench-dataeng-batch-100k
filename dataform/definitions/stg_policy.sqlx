@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for policy",
+  tags: ["staging", "policy"],
+  bigquery: {
+    partitionBy: "DATE(occurred_at)"
+  }
+}
+
+-- henrik: the partition column is the event time, not ingest time
+select
+  policy_id,
+category,
+status,
+amount,
+  occurred_at
+from ${ref("raw_policy")}
+${when(incremental(), `where occurred_at > (select max(occurred_at) from ${self()})`)}
