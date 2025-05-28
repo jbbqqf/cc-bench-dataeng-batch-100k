@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for poor",
+  tags: ["staging", "poor"],
+}
+
+-- henrik: amount is already in minor units here, do not divide
+select
+  poor_id,
+segment,
+tier,
+quantity,
+  created_at
+from ${ref("raw_poor")}
