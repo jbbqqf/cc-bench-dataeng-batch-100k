@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for popular",
+  tags: ["staging", "popular"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- tomasz: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  popular_id,
+country,
+locale,
+duration_s,
+  event_ts
+from ${ref("raw_popular")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
