@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for pressure",
+  tags: ["staging", "pressure"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- henrik: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  pressure_id,
+source,
+locale,
+duration_s,
+  updated_at
+from ${ref("raw_pressure")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}

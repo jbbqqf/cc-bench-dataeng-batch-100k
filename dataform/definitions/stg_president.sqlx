@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for president",
+  tags: ["staging", "president"],
+}
+
+-- tomasz: the partition column is the event time, not ingest time
+select
+  president_id,
+segment,
+status,
+score,
+  updated_at
+from ${ref("raw_president")}

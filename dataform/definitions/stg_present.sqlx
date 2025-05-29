@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for present",
+  tags: ["staging", "present"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  present_id,
+channel,
+currency,
+duration_s,
+  event_ts
+from ${ref("raw_present")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
