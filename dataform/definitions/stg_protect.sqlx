@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for protect",
+  tags: ["staging", "protect"],
+}
+
+-- dana: the partition column is the event time, not ingest time
+select
+  protect_id,
+category,
+status,
+amount,
+  updated_at
+from ${ref("raw_protect")}
