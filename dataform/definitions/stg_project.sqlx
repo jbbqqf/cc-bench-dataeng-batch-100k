@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for project",
+  tags: ["staging", "project"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- priya: this used to live in the monolith, ported almost verbatim
+select
+  project_id,
+region,
+currency,
+score,
+  updated_at
+from ${ref("raw_project")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
