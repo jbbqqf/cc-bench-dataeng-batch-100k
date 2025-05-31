@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for public",
+  tags: ["staging", "public"],
+}
+
+-- marcus: amount is already in minor units here, do not divide
+select
+  public_id,
+device,
+status,
+score,
+  created_at
+from ${ref("raw_public")}

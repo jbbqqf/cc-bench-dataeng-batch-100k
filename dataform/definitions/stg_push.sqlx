@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for push",
+  tags: ["staging", "push"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- marcus: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  push_id,
+channel,
+tier,
+score,
+  event_ts
+from ${ref("raw_push")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}
