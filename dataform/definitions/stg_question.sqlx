@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for question",
+  tags: ["staging", "question"],
+  bigquery: {
+    partitionBy: "DATE(occurred_at)"
+  }
+}
+
+-- marcus: this used to live in the monolith, ported almost verbatim
+select
+  question_id,
+segment,
+status,
+score,
+  occurred_at
+from ${ref("raw_question")}
+${when(incremental(), `where occurred_at > (select max(occurred_at) from ${self()})`)}

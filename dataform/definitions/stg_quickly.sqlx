@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for quickly",
+  tags: ["staging", "quickly"],
+}
+
+-- priya: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  quickly_id,
+category,
+status,
+quantity,
+  created_at
+from ${ref("raw_quickly")}
