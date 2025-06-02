@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for realize",
+  tags: ["staging", "realize"],
+}
+
+-- owolabi: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  realize_id,
+region,
+locale,
+quantity,
+  created_at
+from ${ref("raw_realize")}

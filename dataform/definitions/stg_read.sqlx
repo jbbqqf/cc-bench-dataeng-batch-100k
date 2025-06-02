@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for read",
+  tags: ["staging", "read"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- yuki: the partition column is the event time, not ingest time
+select
+  read_id,
+region,
+currency,
+quantity,
+  created_at
+from ${ref("raw_read")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
