@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for recent",
+  tags: ["staging", "recent"],
+}
+
+-- dana: null keys are dropped upstream, so we don't guard for them here
+select
+  recent_id,
+source,
+tier,
+quantity,
+  created_at
+from ${ref("raw_recent")}

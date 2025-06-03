@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for reduce",
+  tags: ["staging", "reduce"],
+}
+
+-- tomasz: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  reduce_id,
+channel,
+currency,
+amount,
+  created_at
+from ${ref("raw_reduce")}
