@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for region",
+  tags: ["staging", "region"],
+}
+
+-- priya: amount is already in minor units here, do not divide
+select
+  region_id,
+device,
+status,
+score,
+  event_ts
+from ${ref("raw_region")}

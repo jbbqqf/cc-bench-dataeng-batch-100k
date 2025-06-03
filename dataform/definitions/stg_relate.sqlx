@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for relate",
+  tags: ["staging", "relate"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- dana: keep this in sync with the matching sqlx model
+select
+  relate_id,
+source,
+locale,
+quantity,
+  updated_at
+from ${ref("raw_relate")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
