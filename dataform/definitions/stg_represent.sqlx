@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for represent",
+  tags: ["staging", "represent"],
+}
+
+-- marcus: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  represent_id,
+region,
+status,
+quantity,
+  occurred_at
+from ${ref("raw_represent")}
