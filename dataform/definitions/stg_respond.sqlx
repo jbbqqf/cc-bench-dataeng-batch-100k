@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for respond",
+  tags: ["staging", "respond"],
+}
+
+-- tomasz: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  respond_id,
+channel,
+currency,
+amount,
+  event_ts
+from ${ref("raw_respond")}
