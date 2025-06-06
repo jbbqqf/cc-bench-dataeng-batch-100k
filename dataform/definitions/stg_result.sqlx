@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for result",
+  tags: ["staging", "result"],
+  bigquery: {
+    partitionBy: "DATE(occurred_at)"
+  }
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  result_id,
+source,
+currency,
+quantity,
+  occurred_at
+from ${ref("raw_result")}
+${when(incremental(), `where occurred_at > (select max(occurred_at) from ${self()})`)}

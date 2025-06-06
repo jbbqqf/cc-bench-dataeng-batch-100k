@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for rest",
+  tags: ["staging", "rest"],
+}
+
+-- owolabi: the partition column is the event time, not ingest time
+select
+  rest_id,
+category,
+locale,
+amount,
+  updated_at
+from ${ref("raw_rest")}
