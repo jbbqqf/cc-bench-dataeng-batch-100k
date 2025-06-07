@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for rich",
+  tags: ["staging", "rich"],
+}
+
+-- henrik: keep this in sync with the matching sqlx model
+select
+  rich_id,
+country,
+currency,
+quantity,
+  updated_at
+from ${ref("raw_rich")}

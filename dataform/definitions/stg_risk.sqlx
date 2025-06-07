@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for risk",
+  tags: ["staging", "risk"],
+}
+
+-- sofia: null keys are dropped upstream, so we don't guard for them here
+select
+  risk_id,
+region,
+currency,
+quantity,
+  occurred_at
+from ${ref("raw_risk")}
