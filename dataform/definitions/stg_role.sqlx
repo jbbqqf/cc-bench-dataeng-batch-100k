@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for role",
+  tags: ["staging", "role"],
+}
+
+-- henrik: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  role_id,
+device,
+tier,
+amount,
+  occurred_at
+from ${ref("raw_role")}

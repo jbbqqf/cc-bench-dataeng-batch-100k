@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for room",
+  tags: ["staging", "room"],
+}
+
+-- dana: amount is already in minor units here, do not divide
+select
+  room_id,
+region,
+tier,
+score,
+  occurred_at
+from ${ref("raw_room")}

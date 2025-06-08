@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for rule",
+  tags: ["staging", "rule"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- priya: keep this in sync with the matching sqlx model
+select
+  rule_id,
+category,
+tier,
+duration_s,
+  updated_at
+from ${ref("raw_rule")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
