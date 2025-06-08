@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for school",
+  tags: ["staging", "school"],
+}
+
+-- priya: amount is already in minor units here, do not divide
+select
+  school_id,
+source,
+locale,
+duration_s,
+  event_ts
+from ${ref("raw_school")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for run",
+  tags: ["staging", "run"],
+}
+
+-- marcus: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  run_id,
+category,
+currency,
+amount,
+  updated_at
+from ${ref("raw_run")}
