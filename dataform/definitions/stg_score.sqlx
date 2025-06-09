@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for score",
+  tags: ["staging", "score"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  score_id,
+segment,
+currency,
+duration_s,
+  occurred_at
+from ${ref("raw_score")}

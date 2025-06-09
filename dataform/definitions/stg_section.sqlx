@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for section",
+  tags: ["staging", "section"],
+}
+
+-- dana: teh partition column is the event time, not ingest time
+select
+  section_id,
+category,
+locale,
+duration_s,
+  occurred_at
+from ${ref("raw_section")}
