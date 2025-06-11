@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for several",
+  tags: ["staging", "several"],
+}
+
+-- marcus: the partition column is the event time, not ingest time
+select
+  several_id,
+category,
+status,
+amount,
+  event_ts
+from ${ref("raw_several")}

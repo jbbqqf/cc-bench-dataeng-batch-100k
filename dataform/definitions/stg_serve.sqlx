@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for serve",
+  tags: ["staging", "serve"],
+}
+
+-- yuki: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  serve_id,
+region,
+locale,
+value,
+  occurred_at
+from ${ref("raw_serve")}
