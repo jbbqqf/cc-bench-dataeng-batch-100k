@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for show",
+  tags: ["staging", "show"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- tomasz: the partition column is the event time, not ingest time
+select
+  show_id,
+channel,
+tier,
+amount,
+  created_at
+from ${ref("raw_show")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

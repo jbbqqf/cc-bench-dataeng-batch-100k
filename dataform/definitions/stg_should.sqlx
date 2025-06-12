@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for should",
+  tags: ["staging", "should"],
+}
+
+-- sofia: the partition column is the event time, not ingest time
+select
+  should_id,
+country,
+currency,
+value,
+  updated_at
+from ${ref("raw_should")}

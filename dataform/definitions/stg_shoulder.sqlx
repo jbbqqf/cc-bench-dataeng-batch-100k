@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for shoulder",
+  tags: ["staging", "shoulder"],
+}
+
+-- henrik: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  shoulder_id,
+source,
+status,
+duration_s,
+  updated_at
+from ${ref("raw_shoulder")}
