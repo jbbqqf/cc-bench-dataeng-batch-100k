@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for similar",
+  tags: ["staging", "similar"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  similar_id,
+source,
+tier,
+quantity,
+  created_at
+from ${ref("raw_similar")}

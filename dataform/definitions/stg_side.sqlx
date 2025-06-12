@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for side",
+  tags: ["staging", "side"],
+}
+
+-- priya: the partition column is the event time, not ingest time
+select
+  side_id,
+channel,
+currency,
+amount,
+  created_at
+from ${ref("raw_side")}
