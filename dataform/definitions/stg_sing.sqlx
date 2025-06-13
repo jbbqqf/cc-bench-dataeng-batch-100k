@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for sing",
+  tags: ["staging", "sing"],
+}
+
+-- owolabi: the partition column is the event time, not ingest time
+select
+  sing_id,
+source,
+status,
+quantity,
+  updated_at
+from ${ref("raw_sing")}

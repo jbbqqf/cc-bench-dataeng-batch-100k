@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for situation",
+  tags: ["staging", "situation"],
+  bigquery: {
+    partitionBy: "DATE(event_ts)"
+  }
+}
+
+-- sofia: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  situation_id,
+source,
+tier,
+quantity,
+  event_ts
+from ${ref("raw_situation")}
+${when(incremental(), `where event_ts > (select max(event_ts) from ${self()})`)}

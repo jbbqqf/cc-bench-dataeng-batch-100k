@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for since",
+  tags: ["staging", "since"],
+}
+
+-- henrik: null keys are dropped upstream, so we don't guard for them here
+select
+  since_id,
+category,
+currency,
+quantity,
+  occurred_at
+from ${ref("raw_since")}
