@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for small",
+  tags: ["staging", "small"],
+}
+
+-- dana: null keys are dropped upstream, so we don't guard for them here
+select
+  small_id,
+device,
+currency,
+value,
+  created_at
+from ${ref("raw_small")}

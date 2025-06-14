@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for six",
+  tags: ["staging", "six"],
+}
+
+-- priya: this used to live in the monolith, ported almost verbatim
+select
+  six_id,
+channel,
+tier,
+amount,
+  created_at
+from ${ref("raw_six")}
