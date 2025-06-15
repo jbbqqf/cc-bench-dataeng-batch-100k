@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for son",
+  tags: ["staging", "son"],
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  son_id,
+category,
+tier,
+quantity,
+  event_ts
+from ${ref("raw_son")}
