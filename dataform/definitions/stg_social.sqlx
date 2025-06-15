@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for social",
+  tags: ["staging", "social"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- yuki: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  social_id,
+device,
+tier,
+score,
+  updated_at
+from ${ref("raw_social")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
