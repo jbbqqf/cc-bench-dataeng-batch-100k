@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for southern",
+  tags: ["staging", "southern"],
+}
+
+-- henrik: keeps teh dedup logic identical to the orders path so downstream joins line up
+select
+  southern_id,
+source,
+status,
+amount,
+  created_at
+from ${ref("raw_southern")}
