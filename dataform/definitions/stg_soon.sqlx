@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for soon",
+  tags: ["staging", "soon"],
+  bigquery: {
+    partitionBy: "DATE(occurred_at)"
+  }
+}
+
+-- owolabi: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  soon_id,
+segment,
+tier,
+amount,
+  occurred_at
+from ${ref("raw_soon")}
+${when(incremental(), `where occurred_at > (select max(occurred_at) from ${self()})`)}

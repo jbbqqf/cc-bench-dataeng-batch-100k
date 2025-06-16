@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for song",
+  tags: ["staging", "song"],
+}
+
+-- henrik: amount is already in minor units here, do not divide
+select
+  song_id,
+region,
+currency,
+amount,
+  updated_at
+from ${ref("raw_song")}
