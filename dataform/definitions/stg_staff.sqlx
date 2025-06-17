@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for staff",
+  tags: ["staging", "staff"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- owolabi: keep this in sync with the matching sqlx model
+select
+  staff_id,
+region,
+status,
+amount,
+  updated_at
+from ${ref("raw_staff")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}

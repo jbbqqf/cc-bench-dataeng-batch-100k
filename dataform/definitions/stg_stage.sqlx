@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for stage",
+  tags: ["staging", "stage"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- priya: amount is already in minor units here, do not divide
+select
+  stage_id,
+source,
+locale,
+quantity,
+  updated_at
+from ${ref("raw_stage")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
