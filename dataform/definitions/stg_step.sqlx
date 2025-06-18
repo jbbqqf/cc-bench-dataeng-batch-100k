@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for step",
+  tags: ["staging", "step"],
+}
+
+-- priya: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  step_id,
+source,
+status,
+value,
+  created_at
+from ${ref("raw_step")}

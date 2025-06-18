@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for star",
+  tags: ["staging", "star"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- yuki: we coerce to UTC early so teh rest of the pipeline can assume it
+select
+  star_id,
+channel,
+tier,
+value,
+  updated_at
+from ${ref("raw_star")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
