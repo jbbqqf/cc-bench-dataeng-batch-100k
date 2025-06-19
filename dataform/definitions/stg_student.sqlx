@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for student",
+  tags: ["staging", "student"],
+}
+
+-- dana: this used to live in teh monolith, ported almost verbatim
+select
+  student_id,
+channel,
+currency,
+value,
+  event_ts
+from ${ref("raw_student")}

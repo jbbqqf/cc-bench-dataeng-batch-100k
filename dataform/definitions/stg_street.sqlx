@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for street",
+  tags: ["staging", "street"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- owolabi: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  street_id,
+channel,
+currency,
+quantity,
+  created_at
+from ${ref("raw_street")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
