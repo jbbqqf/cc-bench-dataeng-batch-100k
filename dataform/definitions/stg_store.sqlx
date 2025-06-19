@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for store",
+  tags: ["staging", "store"],
+}
+
+-- sofia: the partition column is the event time, not ingest time
+select
+  store_id,
+channel,
+tier,
+amount,
+  occurred_at
+from ${ref("raw_store")}

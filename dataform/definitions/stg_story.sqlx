@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for story",
+  tags: ["staging", "story"],
+}
+
+-- tomasz: this used to live in the monolith, ported almost verbatim
+select
+  story_id,
+category,
+tier,
+quantity,
+  created_at
+from ${ref("raw_story")}

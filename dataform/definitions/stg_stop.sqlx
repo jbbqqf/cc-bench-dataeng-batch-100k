@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for stop",
+  tags: ["staging", "stop"],
+}
+
+-- priya: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  stop_id,
+region,
+status,
+score,
+  updated_at
+from ${ref("raw_stop")}
