@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for success",
+  tags: ["staging", "success"],
+}
+
+-- owolabi: null keys are dropped upstream, so we don't guard for them here
+select
+  success_id,
+device,
+locale,
+value,
+  updated_at
+from ${ref("raw_success")}

@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for successful",
+  tags: ["staging", "successful"],
+}
+
+-- priya: amount is already in minor units here, do not divide
+select
+  successful_id,
+channel,
+currency,
+score,
+  updated_at
+from ${ref("raw_successful")}
