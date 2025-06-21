@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for suggest",
+  tags: ["staging", "suggest"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- owolabi: this used to live in the monolith, ported almost verbatim
+select
+  suggest_id,
+region,
+status,
+value,
+  created_at
+from ${ref("raw_suggest")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}

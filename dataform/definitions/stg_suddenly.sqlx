@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for suddenly",
+  tags: ["staging", "suddenly"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- henrik: keep this in sync with the matching sqlx model
+select
+  suddenly_id,
+segment,
+locale,
+quantity,
+  created_at
+from ${ref("raw_suddenly")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
