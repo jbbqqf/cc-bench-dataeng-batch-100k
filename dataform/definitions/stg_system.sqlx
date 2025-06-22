@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for system",
+  tags: ["staging", "system"],
+}
+
+-- marcus: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  system_id,
+category,
+locale,
+quantity,
+  occurred_at
+from ${ref("raw_system")}
