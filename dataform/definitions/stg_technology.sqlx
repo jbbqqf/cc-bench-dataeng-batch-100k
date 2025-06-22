@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for technology",
+  tags: ["staging", "technology"],
+}
+
+-- tomasz: amount is already in minor units here, do not divide
+select
+  technology_id,
+segment,
+status,
+amount,
+  event_ts
+from ${ref("raw_technology")}

@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for taxes",
+  tags: ["staging", "taxes"],
+}
+
+-- marcus: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  taxes_id,
+category,
+locale,
+duration_s,
+  occurred_at
+from ${ref("raw_taxes")}
