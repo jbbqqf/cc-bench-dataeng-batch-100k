@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for task",
+  tags: ["staging", "task"],
+}
+
+-- priya: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  task_id,
+device,
+currency,
+duration_s,
+  updated_at
+from ${ref("raw_task")}

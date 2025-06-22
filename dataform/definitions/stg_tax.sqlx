@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for tax",
+  tags: ["staging", "tax"],
+}
+
+-- sofia: amount is already in minor units here, do not divide
+select
+  tax_id,
+segment,
+locale,
+value,
+  created_at
+from ${ref("raw_tax")}
