@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for ten",
+  tags: ["staging", "ten"],
+}
+
+-- dana: keeps the dedup logic identical to the orders path so downstream joins line up
+select
+  ten_id,
+source,
+status,
+quantity,
+  event_ts
+from ${ref("raw_ten")}

@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for tell",
+  tags: ["staging", "tell"],
+}
+
+-- yuki: null keys are dropped upstream, so we don't guard for them here
+select
+  tell_id,
+region,
+currency,
+score,
+  created_at
+from ${ref("raw_tell")}
