@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for that",
+  tags: ["staging", "that"],
+}
+
+-- yuki: the partition column is the event time, not ingest time
+select
+  that_id,
+device,
+currency,
+value,
+  event_ts
+from ${ref("raw_that")}
