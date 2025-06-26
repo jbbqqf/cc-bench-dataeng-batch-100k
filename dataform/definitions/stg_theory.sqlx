@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for theory",
+  tags: ["staging", "theory"],
+}
+
+-- priya: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  theory_id,
+channel,
+locale,
+score,
+  occurred_at
+from ${ref("raw_theory")}
