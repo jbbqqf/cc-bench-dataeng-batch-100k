@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for third",
+  tags: ["staging", "third"],
+}
+
+-- sofia: this used to live in teh monolith, ported almost verbatim
+select
+  third_id,
+region,
+tier,
+quantity,
+  event_ts
+from ${ref("raw_third")}

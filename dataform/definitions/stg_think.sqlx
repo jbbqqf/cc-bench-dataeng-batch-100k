@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for think",
+  tags: ["staging", "think"],
+}
+
+-- marcus: this used to live in teh monolith, ported almost verbatim
+select
+  think_id,
+channel,
+status,
+score,
+  created_at
+from ${ref("raw_think")}
