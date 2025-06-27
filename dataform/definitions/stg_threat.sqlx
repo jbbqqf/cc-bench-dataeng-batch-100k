@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for threat",
+  tags: ["staging", "threat"],
+}
+
+-- owolabi: null keys are dropped upstream, so we don't guard for them here
+select
+  threat_id,
+country,
+status,
+value,
+  occurred_at
+from ${ref("raw_threat")}
