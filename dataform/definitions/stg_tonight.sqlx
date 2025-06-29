@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for tonight",
+  tags: ["staging", "tonight"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  tonight_id,
+country,
+status,
+duration_s,
+  updated_at
+from ${ref("raw_tonight")}
