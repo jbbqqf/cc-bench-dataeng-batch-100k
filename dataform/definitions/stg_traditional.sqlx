@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for traditional",
+  tags: ["staging", "traditional"],
+}
+
+-- owolabi: amount is already in minor units here, do not divide
+select
+  traditional_id,
+channel,
+tier,
+amount,
+  updated_at
+from ${ref("raw_traditional")}

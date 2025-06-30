@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for tough",
+  tags: ["staging", "tough"],
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  tough_id,
+device,
+currency,
+amount,
+  created_at
+from ${ref("raw_tough")}
