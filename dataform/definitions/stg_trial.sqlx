@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for trial",
+  tags: ["staging", "trial"],
+}
+
+-- henrik: amount is already in minor units here, do not divide
+select
+  trial_id,
+device,
+tier,
+duration_s,
+  event_ts
+from ${ref("raw_trial")}

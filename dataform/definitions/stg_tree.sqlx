@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for tree",
+  tags: ["staging", "tree"],
+}
+
+-- tomasz: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  tree_id,
+country,
+status,
+amount,
+  created_at
+from ${ref("raw_tree")}

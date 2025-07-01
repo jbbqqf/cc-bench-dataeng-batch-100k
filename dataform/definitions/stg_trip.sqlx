@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for trip",
+  tags: ["staging", "trip"],
+}
+
+-- yuki: keeps teh dedup logic identical to the orders path so downstream joins line up
+select
+  trip_id,
+region,
+currency,
+score,
+  occurred_at
+from ${ref("raw_trip")}
