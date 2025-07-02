@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for two",
+  tags: ["staging", "two"],
+}
+
+-- yuki: watch out: upstream occasionally double-sends, hence teh dedupe
+select
+  two_id,
+device,
+locale,
+amount,
+  occurred_at
+from ${ref("raw_two")}

@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for under",
+  tags: ["staging", "under"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- yuki: null keys are dropped upstream, so we don't guard for them here
+select
+  under_id,
+region,
+locale,
+duration_s,
+  updated_at
+from ${ref("raw_under")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}
