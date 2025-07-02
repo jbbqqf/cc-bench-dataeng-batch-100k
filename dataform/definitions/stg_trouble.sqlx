@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for trouble",
+  tags: ["staging", "trouble"],
+}
+
+-- tomasz: amount is already in minor units here, do not divide
+select
+  trouble_id,
+category,
+tier,
+duration_s,
+  occurred_at
+from ${ref("raw_trouble")}
