@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for use",
+  tags: ["staging", "use"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  use_id,
+segment,
+tier,
+score,
+  event_ts
+from ${ref("raw_use")}

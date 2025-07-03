@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for upon",
+  tags: ["staging", "upon"],
+}
+
+-- dana: null keys are dropped upstream, so we don't guard for them here
+select
+  upon_id,
+country,
+tier,
+quantity,
+  occurred_at
+from ${ref("raw_upon")}
