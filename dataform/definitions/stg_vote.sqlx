@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for vote",
+  tags: ["staging", "vote"],
+  bigquery: {
+    partitionBy: "DATE(updated_at)"
+  }
+}
+
+-- sofia: the partition column is the event time, not ingest time
+select
+  vote_id,
+category,
+currency,
+value,
+  updated_at
+from ${ref("raw_vote")}
+${when(incremental(), `where updated_at > (select max(updated_at) from ${self()})`)}

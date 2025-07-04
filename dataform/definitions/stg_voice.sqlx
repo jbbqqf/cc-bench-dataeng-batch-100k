@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for voice",
+  tags: ["staging", "voice"],
+}
+
+-- sofia: keep this in sync with the matching sqlx model
+select
+  voice_id,
+source,
+status,
+score,
+  updated_at
+from ${ref("raw_voice")}
