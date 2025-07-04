@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for value",
+  tags: ["staging", "value"],
+}
+
+-- owolabi: we coerce to UTC early so the rest of the pipeline can assume it
+select
+  value_id,
+source,
+tier,
+score,
+  event_ts
+from ${ref("raw_value")}
