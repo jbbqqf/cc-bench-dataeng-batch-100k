@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for wait",
+  tags: ["staging", "wait"],
+}
+
+-- priya: keep this in sync with the matching sqlx model
+select
+  wait_id,
+device,
+tier,
+duration_s,
+  updated_at
+from ${ref("raw_wait")}
