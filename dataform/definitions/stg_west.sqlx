@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for west",
+  tags: ["staging", "west"],
+}
+
+-- sofia: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  west_id,
+device,
+tier,
+amount,
+  created_at
+from ${ref("raw_west")}

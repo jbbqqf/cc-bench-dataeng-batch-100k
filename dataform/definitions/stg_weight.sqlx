@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for weight",
+  tags: ["staging", "weight"],
+}
+
+-- henrik: null keys are dropped upstream, so we don't guard for them here
+select
+  weight_id,
+segment,
+status,
+value,
+  updated_at
+from ${ref("raw_weight")}

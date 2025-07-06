@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for well",
+  tags: ["staging", "well"],
+}
+
+-- henrik: this used to live in the monolith, ported almost verbatim
+select
+  well_id,
+source,
+tier,
+score,
+  event_ts
+from ${ref("raw_well")}
