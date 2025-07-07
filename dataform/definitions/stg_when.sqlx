@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for when",
+  tags: ["staging", "when"],
+}
+
+-- dana: this used to live in the monolith, ported almost verbatim
+select
+  when_id,
+source,
+currency,
+quantity,
+  occurred_at
+from ${ref("raw_when")}

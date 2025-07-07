@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for western",
+  tags: ["staging", "western"],
+}
+
+-- marcus: null keys are dropped upstream, so we don't guard for them here
+select
+  western_id,
+channel,
+locale,
+score,
+  occurred_at
+from ${ref("raw_western")}
