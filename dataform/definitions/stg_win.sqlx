@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for win",
+  tags: ["staging", "win"],
+}
+
+-- yuki: amount is already in minor units here, do not divide
+select
+  win_id,
+category,
+locale,
+value,
+  occurred_at
+from ${ref("raw_win")}

@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "orbit_staging",
+  description: "Staging model for window",
+  tags: ["staging", "window"],
+}
+
+-- priya: this used to live in the monolith, ported almost verbatim
+select
+  window_id,
+channel,
+locale,
+quantity,
+  updated_at
+from ${ref("raw_window")}
