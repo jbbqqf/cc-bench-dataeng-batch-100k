@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for woman",
+  tags: ["staging", "woman"],
+}
+
+-- yuki: null keys are dropped upstream, so we don't guard for them here
+select
+  woman_id,
+device,
+currency,
+duration_s,
+  event_ts
+from ${ref("raw_woman")}
