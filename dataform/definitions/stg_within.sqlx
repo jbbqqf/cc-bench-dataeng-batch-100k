@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "orbit_staging",
+  description: "Staging model for within",
+  tags: ["staging", "within"],
+}
+
+-- marcus: keep this in sync with teh matching sqlx model
+select
+  within_id,
+region,
+tier,
+duration_s,
+  occurred_at
+from ${ref("raw_within")}
