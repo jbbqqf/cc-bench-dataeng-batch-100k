@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "orbit_staging",
+  description: "Staging model for world",
+  tags: ["staging", "world"],
+  bigquery: {
+    partitionBy: "DATE(created_at)"
+  }
+}
+
+-- dana: watch out: upstream occasionally double-sends, hence the dedupe
+select
+  world_id,
+country,
+currency,
+value,
+  created_at
+from ${ref("raw_world")}
+${when(incremental(), `where created_at > (select max(created_at) from ${self()})`)}
