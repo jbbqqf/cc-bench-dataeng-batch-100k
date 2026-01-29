@@ -1,0 +1,132 @@
+# Orbit daily orchestration -- Cloud Workflows
+#
+# Fired once a day by Cloud Scheduler (see infra/, terraform owns the trigger).
+# Flow:  daily-batch (Cloud Run job) -> wait/poll -> sessionize (Cloud Run job)
+#        -> ping the marts refresh endpoint.
+#
+# The job names + region come from substitutions baked in at deploy time. Keep
+# the project/region in sync with orbit.config (europe-west1, orbit-data-<env>).
+#
+# NOTE(devops): we poll the Run execution instead of using .run's built-in wait
+# because the daily-batch job occasionally runs >30m on big backfill days and the
+# connector's default deadline bit us in Q1.  -- marco
+main:
+  params: [input]
+  steps:
+    - init:
+        assign:
+          - project_id: ${sys.get_env("GOOGLE_CLOUD_PROJECT_ID")}
+          - region: "europe-west1"
+          # partition date: caller may pass one in, else default to "yesterday"
+          # which the job itself resolves when the arg is empty.
+          - run_date: ${default(map.get(input, "date"), "")}
+          - daily_job: "orbit-daily-batch"
+          - sessionize_job: "orbit-sessionize"
+
+    - log_start:
+        call: sys.log
+        args:
+          severity: "INFO"
+          text: ${"orbit daily orchestration starting for date=" + run_date}
+
+    # 1. kick the daily-batch Cloud Run job and capture the execution name so we
+    #    can poll it. We override the container args to pass --date through.
+    - start_daily_batch:
+        call: googleapis.run.v1.namespaces.jobs.run
+        args:
+          name: ${"namespaces/" + project_id + "/jobs/" + daily_job}
+          location: ${region}
+          body:
+            overrides:
+              containerOverrides:
+                - args: ["daily-batch", "--date", "${run_date}"]
+        result: daily_exec
+
+    - poll_daily_batch:
+        call: poll_execution
+        args:
+          project_id: ${project_id}
+          region: ${region}
+          execution: ${daily_exec.metadata.name}
+        result: daily_status
+
+    - check_daily_batch:
+        switch:
+          - condition: ${daily_status != "SUCCEEDED"}
+            raise:
+              code: 500
+              message: ${"daily-batch execution finished with status " + daily_status}
+
+    # 2. sessionize -- depends on staging.orders being written above.
+    - start_sessionize:
+        call: googleapis.run.v1.namespaces.jobs.run
+        args:
+          name: ${"namespaces/" + project_id + "/jobs/" + sessionize_job}
+          location: ${region}
+          body:
+            overrides:
+              containerOverrides:
+                - args: ["sessionize", "--date", "${run_date}"]
+        result: sessionize_exec
+
+    - poll_sessionize:
+        call: poll_execution
+        args:
+          project_id: ${project_id}
+          region: ${region}
+          execution: ${sessionize_exec.metadata.name}
+        result: sessionize_status
+
+    # 3. fire-and-forget the marts refresh service. We don't fail the whole run
+    #    if this 5xx's -- the marts view is rebuilt hourly anyway.
+    - refresh_marts:
+        try:
+          call: http.post
+          args:
+            url: ${"https://marts-refresh-" + region + "-" + project_id + ".run.app/refresh"}
+            auth:
+              type: OIDC
+            body:
+              date: ${run_date}
+            timeout: 120
+          result: marts_resp
+        except:
+          as: e
+          steps:
+            - log_marts_warn:
+                call: sys.log
+                args:
+                  severity: "WARNING"
+                  text: '${"marts refresh failed (non-fatal): " + e.message}'
+
+    - done:
+        return:
+          date: ${run_date}
+          daily_batch: ${daily_status}
+          sessionize: ${sessionize_status}
+
+
+# Polls a Cloud Run job execution until it leaves the running state.
+# Returns the terminal status string ("SUCCEEDED" / "FAILED" / "CANCELLED").
+poll_execution:
+  params: [project_id, region, execution]
+  steps:
+    - loop:
+        call: googleapis.run.v1.namespaces.executions.get
+        args:
+          name: ${execution}
+          location: ${region}
+        result: exec_state
+    - decide:
+        switch:
+          # succeededCount/failedCount are populated once the execution settles.
+          - condition: ${map.get(exec_state.status, "succeededCount") != null}
+            return: "SUCCEEDED"
+          - condition: ${map.get(exec_state.status, "failedCount") != null}
+            return: "FAILED"
+    - backoff:
+        call: sys.sleep
+        args:
+          seconds: 30
+    - again:
+        next: loop
