@@ -1,0 +1,32 @@
+# Spark image for the sessionisation job that runs on Dataproc Serverless.
+#
+# Base is the Google-published Dataproc Spark runtime so the Spark/Scala/JVM
+# versions line up with the cluster. We only layer our python package + deps on
+# top. Submitted via `gcloud dataproc batches submit pyspark` (see scripts/deploy.sh).
+#
+# NOTE: pyspark itself comes from the base image, so we install with --no-deps-ish
+# care below -- pulling pyspark from pip would shadow the runtime's build and the
+# executors get very unhappy.
+FROM us-central1-docker.pkg.dev/cloud-dataproc/spark/dataproc-spark:1.1-debian12
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+USER root
+WORKDIR /opt/orbit
+
+# Conda lives at /opt/conda on the dataproc image; use its pip.
+COPY requirements.txt ./
+# strip pyspark -- the runtime already provides a matching build (see note above)
+RUN grep -v -i '^pyspark' requirements.txt > /tmp/req.txt \
+    && ${CONDA_HOME:-/opt/conda}/bin/pip install -r /tmp/req.txt
+
+COPY pyproject.toml README.md ./
+COPY src ./src
+RUN ${CONDA_HOME:-/opt/conda}/bin/pip install --no-deps .
+
+# Dataproc Serverless expects to run as the 'spark' user.
+USER spark
+
+# entrypoint is provided by the dataproc base; the batch submit passes the
+# python file (orbit.spark.sessionize) + args.
